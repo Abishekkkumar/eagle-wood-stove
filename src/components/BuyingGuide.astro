@@ -1,0 +1,74 @@
+---
+const questions = [
+  [
+    'Vessel fit & burner diameter',
+    'Match the burner ring (6", 7", 9", or 12") to the base of your heaviest cooking pot or steel kadai. Share your largest vessel diameter and batch size when requesting a quote.',
+  ],
+  [
+    'Economy vs. Premium Regular vs. Top Feeder',
+    'Economy models keep heights compact (19"–24"). Premium Regular adds heavier build and 25–50 mm ceramic lining on both 7" and 9" models, while Top Feeder adds convenient top wood loading for continuous kitchen service.',
+  ],
+  [
+    'Kadai Stoves (32" standing height)',
+    'KS-15, KS-20, and KS-25 stand 32 inches tall with 25–50 mm ceramic lining, built for standing hotel, catering, and temple kitchen workflows paired with 17"–26" steel kadais.',
+  ],
+  [
+    'Fuel, delivery & installation questions',
+    'All units are designed and manufactured in-house at Visa Machine Tools in Coimbatore. Share your city or PIN code in the quote form so the team can confirm dispatch and fuel guidance.',
+  ],
+];
+---
+
+<section class="wrap section guide-grid" aria-labelledby="guide-heading">
+  <div class="guide-intro">
+    <span class="eyebrow">BUYING GUIDE</span>
+    <h2 id="guide-heading" class="display-lg">Choosing the right stove</h2>
+    <p class="muted">
+      Start with your vessel size, daily batch volume, and whether your kitchen prefers tabletop or 32" standing height.
+    </p>
+  </div>
+  <div class="guide-list">
+    {questions.map(([q, a], i) => (
+      <details open={i === 0}>
+        <summary>{q}</summary>
+        <p class="muted">{a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .guide-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: start;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .guide-intro h2 {
+    margin-top: 8px;
+    margin-bottom: 10px;
+  }
+  .guide-list details {
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-surface-pure);
+    padding-inline: 16px;
+  }
+  .guide-list details:first-child {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .guide-list summary {
+    padding: 16px 0;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+  .guide-list details p {
+    padding-bottom: 16px;
+    font-size: 0.94rem;
+  }
+  @media (max-width: 860px) {
+    .guide-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,302 @@
+[
+  {
+    "name": "Nano",
+    "slug": "nano",
+    "group": "Stoves",
+    "price": 12000,
+    "gst": 5,
+    "specs": {
+      "Height": "15 in",
+      "Length": "23 in",
+      "Width": "14 in",
+      "Burner size": "6 in",
+      "Weight": "30 kg"
+    },
+    "summary": "6 in burner",
+    "image": null
+  },
+  {
+    "name": "Economy 07",
+    "slug": "economy-07",
+    "group": "Stoves",
+    "price": 16500,
+    "gst": 5,
+    "specs": {
+      "Height": "19 in",
+      "Length": "26 in",
+      "Width": "18 in",
+      "Burner size": "7 in",
+      "Weight": "55 kg"
+    },
+    "summary": "7 in burner",
+    "image": null
+  },
+  {
+    "name": "Economy 09",
+    "slug": "economy-09",
+    "group": "Stoves",
+    "price": 28000,
+    "gst": 5,
+    "specs": {
+      "Height": "20 in",
+      "Length": "28 in",
+      "Width": "21 in",
+      "Burner size": "9 in",
+      "Weight": "70 kg"
+    },
+    "summary": "9 in burner",
+    "image": null
+  },
+  {
+    "name": "Economy 012",
+    "slug": "economy-012",
+    "group": "Stoves",
+    "price": 38000,
+    "gst": 5,
+    "specs": {
+      "Height": "24 in",
+      "Length": "37 in",
+      "Width": "26 in",
+      "Burner size": "12 in",
+      "Weight": "110 kg",
+      "Ceramic lining": "50 mm"
+    },
+    "summary": "12 in burner",
+    "image": null
+  },
+  {
+    "name": "Premium 07 Regular",
+    "slug": "premium-07-regular",
+    "group": "Stoves",
+    "price": 26000,
+    "gst": 5,
+    "specs": {
+      "Height": "24 in",
+      "Length": "30 in",
+      "Width": "19 in",
+      "Burner size": "7 in",
+      "Weight": "70 kg",
+      "Ceramic lining": "25 mm"
+    },
+    "summary": "7 in burner",
+    "image": null
+  },
+  {
+    "name": "Premium 09 Regular",
+    "slug": "premium-09-regular",
+    "group": "Stoves",
+    "price": 36000,
+    "gst": 5,
+    "specs": {
+      "Height": "24 in",
+      "Length": "32 in",
+      "Width": "21 in",
+      "Burner size": "9 in",
+      "Weight": "85 kg",
+      "Ceramic lining": "50 mm"
+    },
+    "summary": "9 in burner",
+    "image": null
+  },
+  {
+    "name": "Premium 07 Top Feeder",
+    "slug": "premium-07-top-feeder",
+    "group": "Stoves",
+    "price": 28000,
+    "gst": 5,
+    "specs": {
+      "Height": "22 in",
+      "Length": "30 in",
+      "Width": "20 in",
+      "Burner size": "7 in",
+      "Weight": "70 kg",
+      "Ceramic lining": "25 mm"
+    },
+    "summary": "7 in burner",
+    "image": null
+  },
+  {
+    "name": "Premium 09 Top Feeder",
+    "slug": "premium-09-top-feeder",
+    "group": "Stoves",
+    "price": 38000,
+    "gst": 5,
+    "specs": {
+      "Height": "25 in",
+      "Length": "33 in",
+      "Width": "18 in",
+      "Burner size": "9 in",
+      "Weight": "85 kg",
+      "Ceramic lining": "50 mm"
+    },
+    "summary": "9 in burner",
+    "image": null
+  },
+  {
+    "name": "Premium 012 Top Feeder",
+    "slug": "premium-012-top-feeder",
+    "group": "Stoves",
+    "price": 48000,
+    "gst": 5,
+    "specs": {
+      "Height": "25 in",
+      "Length": "40 in",
+      "Width": "20 in",
+      "Burner size": "12 in",
+      "Weight": "110 kg",
+      "Ceramic lining": "50 mm"
+    },
+    "summary": "12 in burner",
+    "image": null
+  },
+  {
+    "name": "Kadai Stove KS-15",
+    "slug": "kadai-stove-ks-15",
+    "group": "Stoves",
+    "price": 18500,
+    "gst": 5,
+    "specs": {
+      "Height": "32 in",
+      "Length": "15 in",
+      "Width": "15 in",
+      "Burner size": "6 in",
+      "Weight": "55 kg",
+      "Ceramic lining": "25 mm"
+    },
+    "summary": "6 in burner",
+    "image": null
+  },
+  {
+    "name": "Kadai Stove KS-20",
+    "slug": "kadai-stove-ks-20",
+    "group": "Stoves",
+    "price": 52000,
+    "gst": 5,
+    "specs": {
+      "Height": "32 in",
+      "Length": "24 in",
+      "Width": "24 in",
+      "Burner size": "7 in",
+      "Weight": "100 kg",
+      "Ceramic lining": "25 mm"
+    },
+    "summary": "7 in burner",
+    "image": null
+  },
+  {
+    "name": "Kadai Stove KS-25",
+    "slug": "kadai-stove-ks-25",
+    "group": "Stoves",
+    "price": 84000,
+    "gst": 5,
+    "specs": {
+      "Height": "32 in",
+      "Length": "40 in",
+      "Width": "28 in",
+      "Burner size": "9 in",
+      "Weight": "150 kg",
+      "Ceramic lining": "50 mm"
+    },
+    "summary": "9 in burner",
+    "image": null
+  },
+  {
+    "name": "Steel Kadai · 17 in",
+    "slug": "steel-kadai-17-in",
+    "group": "Steel kadais",
+    "price": 1420,
+    "gst": 18,
+    "specs": {
+      "Size": "17 in",
+      "Weight": "6 kg",
+      "Thickness": "3 mm"
+    },
+    "summary": "3 mm thick",
+    "image": null
+  },
+  {
+    "name": "Steel Kadai · 20 in",
+    "slug": "steel-kadai-20-in",
+    "group": "Steel kadais",
+    "price": 2125,
+    "gst": 18,
+    "specs": {
+      "Size": "20 in",
+      "Weight": "9 kg",
+      "Thickness": "3 mm"
+    },
+    "summary": "3 mm thick",
+    "image": null
+  },
+  {
+    "name": "Steel Kadai · 24 in",
+    "slug": "steel-kadai-24-in",
+    "group": "Steel kadais",
+    "price": 3550,
+    "gst": 18,
+    "specs": {
+      "Size": "24 in",
+      "Weight": "15 kg",
+      "Thickness": "4 mm"
+    },
+    "summary": "4 mm thick",
+    "image": null
+  },
+  {
+    "name": "Steel Kadai · 26 in",
+    "slug": "steel-kadai-26-in",
+    "group": "Steel kadais",
+    "price": 4250,
+    "gst": 18,
+    "specs": {
+      "Size": "26 in",
+      "Weight": "18 kg",
+      "Thickness": "4 mm"
+    },
+    "summary": "4 mm thick",
+    "image": null
+  },
+  {
+    "name": "Cast Iron Tawa · 4 ft",
+    "slug": "cast-iron-tawa-4-ft",
+    "group": "Cast iron tawas",
+    "price": 46200,
+    "gst": 18,
+    "specs": {
+      "Length": "4 ft",
+      "Width": "2.5 ft",
+      "Height": "2 in",
+      "Weight": "180 kg"
+    },
+    "summary": "4 ft × 2.5 ft",
+    "image": null
+  },
+  {
+    "name": "Cast Iron Tawa · 3 ft",
+    "slug": "cast-iron-tawa-3-ft",
+    "group": "Cast iron tawas",
+    "price": 23300,
+    "gst": 18,
+    "specs": {
+      "Length": "3 ft",
+      "Width": "2.25 ft",
+      "Height": "2 in",
+      "Weight": "85 kg"
+    },
+    "summary": "3 ft × 2.25 ft",
+    "image": null
+  },
+  {
+    "name": "Cast Iron Tawa · Fish Fry",
+    "slug": "cast-iron-tawa-fish-fry",
+    "group": "Cast iron tawas",
+    "price": 4200,
+    "gst": 18,
+    "specs": {
+      "Length": "18 in",
+      "Width": "18 in"
+    },
+    "summary": "18 in × 18 in",
+    "image": null
+  }
+]

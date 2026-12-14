@@ -1,0 +1,67 @@
+---
+import ModelPlate from './ModelPlate.astro';
+import {
+  formatPrice,
+  getCardMeta,
+  getProductSeries,
+  type Product,
+} from '../data/catalogue';
+
+interface Props {
+  p: Product;
+}
+
+const { p } = Astro.props;
+const series = getProductSeries(p);
+const meta = getCardMeta(p);
+const burnerSize = p.specs['Burner size'] ? p.specs['Burner size'].replace(' in', '') : '';
+---
+
+<article
+  class="product-card"
+  data-group={p.group}
+  data-series={series}
+  data-burner={burnerSize}
+>
+  <a
+    class="product-card-link"
+    href={`/products/${p.slug}/`}
+    data-open-product={p.slug}
+    aria-label={`View specifications for ${p.name}`}
+  >
+    <ModelPlate p={p} />
+    <div class="product-card-body">
+      <div class="product-card-top">
+        <span class="product-series">{series}</span>
+        {p.specs['Ceramic lining'] && (
+          <span class="badge badge-crimson">{p.specs['Ceramic lining']} lining</span>
+        )}
+        {p.specs['Thickness'] && (
+          <span class="badge badge-stone">{p.specs['Thickness']} steel</span>
+        )}
+      </div>
+      <h3 class="product-card-title">{p.name}</h3>
+      <div class="spec-chips">
+        {meta.slice(0, 3).map((item) => <span class="spec-chip">{item}</span>)}
+      </div>
+    </div>
+  </a>
+  <div class="product-card-body product-card-footer-wrap">
+    <div class="product-card-footer">
+      <div class="price-block">
+        <span class="price-main">{formatPrice(p.price)}</span>
+        <span class="price-gst">+ {p.gst}% GST</span>
+      </div>
+      <div class="card-actions">
+        <a
+          class="enquire-btn"
+          href="#quote"
+          data-enquire-product={p.name}
+          aria-label={`Enquire about ${p.name}`}
+        >
+          Enquire
+        </a>
+      </div>
+    </div>
+  </div>
+</article>

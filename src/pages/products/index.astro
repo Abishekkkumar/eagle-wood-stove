@@ -1,0 +1,18 @@
+---
+const target = '/#stoves';
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <title>Redirecting to Stoves | Eagle Wood Stove</title>
+  </head>
+  <body>
+    <script define:vars={{ target }}>
+      location.replace(target);
+    </script>
+    <p>Redirecting to <a href={target}>Stoves &amp; Cookware</a>…</p>
+  </body>
+</html>

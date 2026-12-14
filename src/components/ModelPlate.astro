@@ -1,0 +1,107 @@
+---
+import {
+  getFeedLabel,
+  getFootprintLabel,
+  getProductCode,
+  getProductSeries,
+  type Product,
+} from '../data/catalogue';
+
+interface Props {
+  p: Product;
+  detail?: boolean;
+}
+
+const { p, detail = false } = Astro.props;
+const code = getProductCode(p);
+const series = getProductSeries(p);
+const feedLabel = getFeedLabel(p);
+const footprint = getFootprintLabel(p);
+const isTopFeeder = series === 'Premium Top Feeder';
+const isKadaiStove = series === 'Kadai Stove';
+const isKadai = p.group === 'Steel kadais';
+const isTawa = p.group === 'Cast iron tawas';
+const burnerText = p.specs['Burner size'] || p.specs['Size'] || '';
+const liningText = p.specs['Ceramic lining'] ? `${p.specs['Ceramic lining']} ceramic` : null;
+const weightText = p.specs['Weight'] || 'Weight on request';
+---
+
+<div class:list={['spec-plate', { 'spec-plate--photo': Boolean(p.image), 'spec-plate--detail': detail }]}>
+  {p.image ? (
+    <img src={p.image} alt={p.name} loading="lazy" decoding="async" width="720" height="450" />
+  ) : (
+    <>
+      <div class="spec-plate-head">
+        <span class="spec-plate-code">{code}</span>
+        <span class="spec-plate-tag">{feedLabel || p.group}</span>
+      </div>
+
+      <div class="spec-plate-figure" aria-hidden="true">
+        {isKadai ? (
+          <svg viewBox="0 0 200 110" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M36 32 C42 78, 72 92, 100 92 C128 92, 158 78, 164 32" stroke="#181715" stroke-width="2.2" />
+            <ellipse cx="100" cy="32" rx="64" ry="12" stroke="#181715" stroke-width="1.8" fill="#FAF8F4" />
+            <path d="M22 36 C16 36, 14 44, 24 46" stroke="#7E0305" stroke-width="2" stroke-linecap="round" />
+            <path d="M178 36 C184 36, 186 44, 176 46" stroke="#7E0305" stroke-width="2" stroke-linecap="round" />
+            <line x1="36" y1="14" x2="164" y2="14" stroke="#756F66" stroke-dasharray="3 3" />
+            <text x="100" y="11" text-anchor="middle" fill="#7E0305" stroke="none" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">
+              {p.specs['Size']} · {p.specs['Thickness']}
+            </text>
+          </svg>
+        ) : isTawa ? (
+          <svg viewBox="0 0 200 110" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polygon points="34,42 146,24 174,56 62,76" fill="#FAF8F4" stroke="#181715" stroke-width="2" />
+            <polygon points="34,42 62,76 62,84 34,50" fill="#D5CEC2" stroke="#181715" stroke-width="1.5" />
+            <polygon points="62,76 174,56 174,64 62,84" fill="#B9B1A3" stroke="#181715" stroke-width="1.5" />
+            <line x1="62" y1="95" x2="174" y2="75" stroke="#7E0305" stroke-width="1.4" stroke-dasharray="3 3" />
+            <text x="104" y="18" text-anchor="middle" fill="#7E0305" stroke="none" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">
+              {p.specs['Length']} × {p.specs['Width']}
+            </text>
+          </svg>
+        ) : isKadaiStove ? (
+          <svg viewBox="0 0 200 110" fill="none">
+            <rect x="64" y="24" width="72" height="70" rx="2" fill="#FAF8F4" stroke="#181715" stroke-width="2" />
+            <path d="M56 24 C64 38, 136 38, 144 24" stroke="#7E0305" stroke-width="2.2" />
+            <ellipse cx="100" cy="24" rx="26" ry="5" fill="#F9E8E8" stroke="#7E0305" stroke-width="1.6" />
+            <rect x="82" y="58" width="36" height="20" rx="1.5" fill="#ECE6DA" stroke="#535049" stroke-width="1.4" />
+            <line x1="48" y1="24" x2="48" y2="94" stroke="#756F66" stroke-dasharray="3 3" />
+            <text x="43" y="62" text-anchor="end" fill="#535049" font-family="IBM Plex Mono, monospace" font-size="9.5">
+              32" H
+            </text>
+            <text x="100" y="14" text-anchor="middle" fill="#7E0305" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">
+              {burnerText} burner
+            </text>
+          </svg>
+        ) : isTopFeeder ? (
+          <svg viewBox="0 0 200 110" fill="none">
+            <rect x="38" y="34" width="106" height="58" rx="2" fill="#FAF8F4" stroke="#181715" stroke-width="2" />
+            <ellipse cx="78" cy="34" rx="24" ry="5.5" fill="#F9E8E8" stroke="#7E0305" stroke-width="1.8" />
+            <path d="M124 34 L138 14 L162 14 L144 48" fill="#ECE6DA" stroke="#7E0305" stroke-width="1.8" />
+            <line x1="56" y1="42" x2="56" y2="84" stroke="#B4440E" stroke-width="2.5" stroke-dasharray="4 2" />
+            <rect x="70" y="64" width="30" height="16" rx="1.5" fill="#ECE6DA" stroke="#535049" stroke-width="1.3" />
+            <text x="78" y="19" text-anchor="middle" fill="#7E0305" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">
+              {burnerText} · Top feed
+            </text>
+          </svg>
+        ) : (
+          <svg viewBox="0 0 200 110" fill="none">
+            <rect x="44" y="34" width="112" height="56" rx="2" fill="#FAF8F4" stroke="#181715" stroke-width="2" />
+            <ellipse cx="90" cy="34" rx="24" ry="5.5" fill="#F9E8E8" stroke="#7E0305" stroke-width="1.8" />
+            <rect x="118" y="54" width="32" height="22" rx="1.5" fill="#ECE6DA" stroke="#7E0305" stroke-width="1.6" />
+            {liningText && (
+              <line x1="50" y1="42" x2="50" y2="82" stroke="#B4440E" stroke-width="2.5" stroke-dasharray="4 2" />
+            )}
+            <text x="90" y="19" text-anchor="middle" fill="#7E0305" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">
+              {burnerText} burner
+            </text>
+          </svg>
+        )}
+      </div>
+
+      <div class="spec-plate-foot">
+        <span>{footprint}</span>
+        <span>{liningText ? `${liningText} · ${weightText}` : weightText}</span>
+      </div>
+    </>
+  )}
+</div>

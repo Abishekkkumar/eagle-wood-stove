@@ -1,0 +1,61 @@
+---
+import { formatPrice, seriesComparison } from '../data/catalogue';
+---
+
+<section class="compare-block" aria-labelledby="compare-heading">
+  <div class="compare-head">
+    <div>
+      <span class="eyebrow">SPEC COMPARISON</span>
+      <h3 id="compare-heading" class="display-md">Compare the 5 stove series</h3>
+      <p class="muted">
+        All stove models carry <strong>5% GST</strong>; Steel kadais and Cast iron tawas carry{' '}
+        <strong>18% GST</strong>.
+      </p>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th scope="col">Series</th>
+          <th scope="col">Burners</th>
+          <th scope="col">Height</th>
+          <th scope="col">Weight</th>
+          <th scope="col">Ceramic lining</th>
+          <th scope="col">Starting price</th>
+          <th scope="col">Best suited for</th>
+        </tr>
+      </thead>
+      <tbody>
+        {seriesComparison.map((row) => (
+          <tr>
+            <td>
+              <a href={`/products/${row.anchorSlug}/`} data-open-product={row.anchorSlug}>
+                {row.series}
+              </a>
+            </td>
+            <td>{row.burners}</td>
+            <td>{row.height}</td>
+            <td>{row.weights}</td>
+            <td>{row.lining}</td>
+            <td>{formatPrice(row.startingPrice)}</td>
+            <td>{row.idealFor}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .compare-block {
+    margin-top: 40px;
+  }
+  .compare-head {
+    margin-bottom: 16px;
+  }
+  .compare-head h3 {
+    margin-top: 8px;
+    margin-bottom: 6px;
+  }
+</style>

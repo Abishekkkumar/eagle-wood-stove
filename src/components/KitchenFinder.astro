@@ -1,0 +1,257 @@
+---
+import { formatPrice, products } from '../data/catalogue';
+
+interface Props {
+  quoteHref?: string;
+}
+
+const { quoteHref = '#quote' } = Astro.props;
+
+const bySlug = (slug: string) => products.find((p) => p.slug === slug);
+
+const kitchens = [
+  {
+    name: 'Home',
+    title: 'Compact stoves for daily household cooking.',
+    text: 'Ideal for replacing LPG on everyday family meals without heavy smoke. Choose compact footprints that fit small home or outdoor utility kitchens.',
+    slugs: ['nano', 'economy-07'],
+  },
+  {
+    name: 'Hotel or restaurant',
+    title: 'Heavy-duty stoves & commercial tawas for peak service.',
+    text: 'Built with 25–50 mm ceramic lining for sustained heat retention during high-volume hotel service, paired with 3–4 ft cast iron tawas.',
+    slugs: ['premium-09-regular', 'premium-09-top-feeder', 'cast-iron-tawa-3-ft'],
+  },
+  {
+    name: 'Tea shop or bakery',
+    title: 'Continuous top-loading & fast-boiling burner sizes.',
+    text: 'Top Feeder models let staff refuel smoothly during busy tea and snack rushes without disturbing the boiler or vessel.',
+    slugs: ['economy-07', 'premium-07-top-feeder', 'cast-iron-tawa-fish-fry'],
+  },
+  {
+    name: 'Temple or catering kitchen',
+    title: 'Large 9"–12" burners & 32" standing kadai stations.',
+    text: 'Sized for large steel kadais and bulk batch cooking across temple kitchens, wedding caterers, and institutional mess halls.',
+    slugs: ['economy-012', 'premium-012-top-feeder', 'kadai-stove-ks-25'],
+  },
+  {
+    name: 'Small industry',
+    title: 'Custom batch heating & heavy fabrication support.',
+    text: 'High-capacity combustion units backed by Visa Machine Tools’ in-house foundry and fabrication engineering in Coimbatore.',
+    slugs: ['kadai-stove-ks-20', 'premium-012-top-feeder'],
+  },
+].map((k) => ({
+  ...k,
+  recommended: k.slugs
+    .map((s) => bySlug(s))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item)),
+}));
+---
+
+<section id="kitchens" class="finder-band section" aria-labelledby="kitchen-heading">
+  <div class="wrap finder-grid">
+    <div class="finder-intro">
+      <span class="eyebrow">KITCHEN GUIDE</span>
+      <h2 id="kitchen-heading" class="display-lg">Where do you cook?</h2>
+      <p class="muted">
+        Select your kitchen type to see recommended Eagle models, burner sizes, and starting prices.
+      </p>
+    </div>
+
+    <div class="finder-panel">
+      <div class="finder-picks" role="group" aria-label="Cooking settings">
+        {kitchens.map((k, i) => (
+          <button
+            class="pick"
+            type="button"
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            data-setting={k.name}
+            data-title={k.title}
+            data-copy={k.text}
+            data-items={JSON.stringify(
+              k.recommended.map((r) => ({
+                name: r.name,
+                slug: r.slug,
+                price: formatPrice(r.price),
+                meta: r.specs['Burner size'] || r.summary,
+              }))
+            )}
+          >
+            {k.name}
+          </button>
+        ))}
+      </div>
+
+      <div class="finder-result" aria-live="polite">
+        <h3 id="kitchen-title" class="display-md">{kitchens[0].title}</h3>
+        <p id="kitchen-copy" class="muted">{kitchens[0].text}</p>
+        <div class="finder-recs" id="kitchen-recs">
+          {kitchens[0].recommended.map((item) => (
+            <a class="rec-chip" href={`/products/${item.slug}/`} data-open-product={item.slug}>
+              <strong>{item.name}</strong>
+              <span class="tabular">
+                {item.specs['Burner size'] || item.summary} · {formatPrice(item.price)}
+              </span>
+            </a>
+          ))}
+        </div>
+        <div class="finder-cta-row">
+          <a
+            class="btn"
+            id="kitchen-enquire"
+            href={quoteHref === '#quote' ? '#quote' : `/contact/?setting=Home#quote`}
+            data-setting-target="Home"
+            data-product-target={kitchens[0].recommended[0]?.name || 'Help me choose'}
+          >
+            Enquire for Home
+          </a>
+          <a class="text-link" href="#stoves">Browse all 19 models</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { buildRecChips, type RecChipItem } from '../utils/dom';
+
+  const picks = document.querySelectorAll<HTMLButtonElement>('.pick');
+  const titleEl = document.querySelector<HTMLElement>('#kitchen-title');
+  const copyEl = document.querySelector<HTMLElement>('#kitchen-copy');
+  const recsEl = document.querySelector<HTMLElement>('#kitchen-recs');
+  const enquireEl = document.querySelector<HTMLAnchorElement>('#kitchen-enquire');
+
+  picks.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      picks.forEach((item) => item.setAttribute('aria-pressed', String(item === btn)));
+      const setting = btn.dataset.setting || 'Home';
+      if (titleEl) titleEl.textContent = btn.dataset.title || '';
+      if (copyEl) copyEl.textContent = btn.dataset.copy || '';
+
+      const items = JSON.parse(btn.dataset.items || '[]') as RecChipItem[];
+
+      if (recsEl) {
+        recsEl.replaceChildren(buildRecChips(items));
+      }
+
+      if (enquireEl) {
+        enquireEl.textContent = `Enquire for ${setting}`;
+        enquireEl.dataset.settingTarget = setting;
+        enquireEl.dataset.productTarget = items[0]?.name || 'Help me choose';
+        if (enquireEl.getAttribute('href')?.startsWith('/contact/')) {
+          enquireEl.setAttribute(
+            'href',
+            `/contact/?setting=${encodeURIComponent(setting)}&product=${encodeURIComponent(
+              items[0]?.name || 'Help me choose'
+            )}#quote`
+          );
+        }
+      }
+    });
+  });
+
+  enquireEl?.addEventListener('click', () => {
+    const productSelect = document.querySelector<HTMLSelectElement>('#product');
+    const settingValue = enquireEl.dataset.settingTarget || '';
+    const productValue = enquireEl.dataset.productTarget || '';
+    if (productSelect && productValue) {
+      productSelect.value = productValue;
+      productSelect.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (settingValue) {
+      document.dispatchEvent(new CustomEvent('eagle:set-setting', { detail: settingValue }));
+    }
+  });
+</script>
+
+<style>
+  .finder-band {
+    background: var(--bg-hearth-stone);
+    border-block: 1px solid var(--border-subtle);
+  }
+  .finder-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(24px, 4.5vw, 56px);
+    align-items: start;
+  }
+  .finder-intro h2 {
+    margin-top: 8px;
+    margin-bottom: 10px;
+  }
+  .finder-panel {
+    background: var(--bg-surface-pure);
+    border: 1px solid var(--border-subtle);
+    border-top: 4px solid var(--brand-crimson);
+    border-radius: var(--radius-md);
+    padding: clamp(18px, 2.6vw, 28px);
+  }
+  .finder-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .pick {
+    min-height: 40px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-ui);
+    background: var(--bg-surface-pure);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .pick[aria-pressed='true'] {
+    background: var(--brand-crimson);
+    border-color: var(--brand-crimson);
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .finder-result {
+    padding-top: 18px;
+  }
+  .finder-result h3 {
+    margin-bottom: 8px;
+  }
+  .finder-recs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  :global(.rec-chip) {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-limestone);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  :global(.rec-chip:hover) {
+    border-color: var(--brand-crimson);
+    background: var(--brand-crimson-tint);
+  }
+  :global(.rec-chip strong) {
+    color: var(--ink-primary);
+  }
+  :global(.rec-chip span) {
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+  }
+  .finder-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+  }
+  @media (max-width: 860px) {
+    .finder-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

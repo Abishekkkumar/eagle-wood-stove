@@ -1,0 +1,219 @@
+---
+import Card from './Card.astro';
+import { GROUPS, products } from '../data/catalogue';
+
+const counts: Record<string, number> = {
+  All: products.length,
+  ...Object.fromEntries(GROUPS.map((g) => [g, products.filter((p) => p.group === g).length])),
+};
+
+const stoveSeries = [
+  'All',
+  'Nano',
+  'Economy',
+  'Premium Regular',
+  'Premium Top Feeder',
+  'Kadai Stove',
+];
+
+const burners = ['All', '6', '7', '9', '12'];
+---
+
+<div class="catalogue-browser" data-catalogue-browser>
+  <div class="filter-bar" role="region" aria-label="Filter stoves and cookware">
+    <div class="filter-tabs" role="group" aria-label="Product category">
+      <button class="filter-tab" type="button" aria-pressed="true" data-filter-group="All">
+        All ({counts.All})
+      </button>
+      {GROUPS.map((group) => (
+        <button class="filter-tab" type="button" aria-pressed="false" data-filter-group={group}>
+          {group} ({counts[group]})
+        </button>
+      ))}
+    </div>
+
+    <div class="filter-subrow" data-stove-filters>
+      <span class="filter-label muted">Series:</span>
+      {stoveSeries.map((s, i) => (
+        <button
+          class="filter-pill"
+          type="button"
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          data-filter-series={s}
+        >
+          {s === 'All' ? 'All series' : s}
+        </button>
+      ))}
+    </div>
+
+    <div class="filter-subrow" data-stove-filters>
+      <span class="filter-label muted">Burner:</span>
+      {burners.map((b, i) => (
+        <button
+          class="filter-pill"
+          type="button"
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          data-filter-burner={b}
+        >
+          {b === 'All' ? 'All sizes' : `${b}"`}
+        </button>
+      ))}
+      <span class="filter-count" data-filter-count>
+        Showing {products.length} of {products.length} models
+      </span>
+    </div>
+  </div>
+
+  <div class="stove-grid" data-catalogue-grid>
+    {products.map((p) => <Card p={p} />)}
+  </div>
+
+  <div class="filter-empty" data-filter-empty hidden>
+    <p>No models match that combination of series and burner size.</p>
+    <button class="btn-secondary" type="button" data-filter-reset>Reset filters</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-catalogue-browser]').forEach((root) => {
+    const groupBtns = root.querySelectorAll<HTMLButtonElement>('[data-filter-group]');
+    const seriesBtns = root.querySelectorAll<HTMLButtonElement>('[data-filter-series]');
+    const burnerBtns = root.querySelectorAll<HTMLButtonElement>('[data-filter-burner]');
+    const stoveFilterRows = root.querySelectorAll<HTMLElement>('[data-stove-filters]');
+    const cards = root.querySelectorAll<HTMLElement>('.product-card');
+    const countEl = root.querySelector<HTMLElement>('[data-filter-count]');
+    const emptyEl = root.querySelector<HTMLElement>('[data-filter-empty]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-filter-reset]');
+
+    let activeGroup = 'All';
+    let activeSeries = 'All';
+    let activeBurner = 'All';
+
+    const hashMap: Record<string, string> = {
+      '#stoves': 'All',
+      '#steel-kadais': 'Steel kadais',
+      '#cast-iron-tawas': 'Cast iron tawas',
+    };
+
+    function syncPressed(buttons: NodeListOf<HTMLButtonElement>, key: string, value: string) {
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset[key] === value));
+      });
+    }
+
+    function applyFilters() {
+      const showStoveFilters = activeGroup === 'All' || activeGroup === 'Stoves';
+      stoveFilterRows.forEach((row) => {
+        row.hidden = !showStoveFilters;
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const g = card.dataset.group || '';
+        const s = card.dataset.series || '';
+        const b = card.dataset.burner || '';
+
+        const matchGroup = activeGroup === 'All' || g === activeGroup;
+        const matchSeries = !showStoveFilters || activeSeries === 'All' || s === activeSeries;
+        const matchBurner = !showStoveFilters || activeBurner === 'All' || b === activeBurner;
+
+        const show = matchGroup && matchSeries && matchBurner;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${visible} of ${cards.length} models`;
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visible > 0;
+      }
+    }
+
+    groupBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeGroup = btn.dataset.filterGroup || 'All';
+        if (activeGroup !== 'All' && activeGroup !== 'Stoves') {
+          activeSeries = 'All';
+          activeBurner = 'All';
+          syncPressed(seriesBtns, 'filterSeries', 'All');
+          syncPressed(burnerBtns, 'filterBurner', 'All');
+        }
+        syncPressed(groupBtns, 'filterGroup', activeGroup);
+        applyFilters();
+      });
+    });
+
+    seriesBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeSeries = btn.dataset.filterSeries || 'All';
+        if (activeSeries !== 'All' && activeGroup === 'All') {
+          activeGroup = 'Stoves';
+          syncPressed(groupBtns, 'filterGroup', 'Stoves');
+        }
+        syncPressed(seriesBtns, 'filterSeries', activeSeries);
+        applyFilters();
+      });
+    });
+
+    burnerBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeBurner = btn.dataset.filterBurner || 'All';
+        if (activeBurner !== 'All' && activeGroup === 'All') {
+          activeGroup = 'Stoves';
+          syncPressed(groupBtns, 'filterGroup', 'Stoves');
+        }
+        syncPressed(burnerBtns, 'filterBurner', activeBurner);
+        applyFilters();
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      activeGroup = 'All';
+      activeSeries = 'All';
+      activeBurner = 'All';
+      syncPressed(groupBtns, 'filterGroup', 'All');
+      syncPressed(seriesBtns, 'filterSeries', 'All');
+      syncPressed(burnerBtns, 'filterBurner', 'All');
+      applyFilters();
+    });
+
+    const initialFromHash = hashMap[location.hash];
+    if (initialFromHash) {
+      activeGroup = initialFromHash;
+      syncPressed(groupBtns, 'filterGroup', activeGroup);
+    }
+
+    applyFilters();
+
+    root.querySelectorAll<HTMLAnchorElement>('[data-enquire-product]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const productSelect = document.querySelector<HTMLSelectElement>('#product');
+        if (productSelect && link.dataset.enquireProduct) {
+          productSelect.value = link.dataset.enquireProduct;
+          productSelect.dispatchEvent(new Event('input', { bubbles: true }));
+          setTimeout(() => productSelect.focus(), 120);
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .filter-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .filter-empty {
+    margin-top: 20px;
+    padding: 28px;
+    text-align: center;
+    background: var(--bg-surface-pure);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+  }
+</style>
