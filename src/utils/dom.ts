@@ -1,3 +1,5 @@
+import { withBase } from '../data/catalogue';
+
 export interface RecChipItem {
   name: string;
   slug: string;
@@ -13,7 +15,7 @@ export function buildRecChips(items: RecChipItem[]): DocumentFragment {
   for (const item of items) {
     const link = document.createElement('a');
     link.className = 'rec-chip';
-    link.href = `/products/${item.slug}/`;
+    link.href = withBase(`/products/${item.slug}/`);
     link.dataset.openProduct = item.slug;
 
     const strong = document.createElement('strong');

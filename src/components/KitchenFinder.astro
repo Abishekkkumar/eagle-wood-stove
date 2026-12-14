@@ -1,5 +1,5 @@
 ---
-import { formatPrice, products } from '../data/catalogue';
+import { formatPrice, products, withBase } from '../data/catalogue';
 
 interface Props {
   quoteHref?: string;
@@ -87,7 +87,7 @@ const kitchens = [
         <p id="kitchen-copy" class="muted">{kitchens[0].text}</p>
         <div class="finder-recs" id="kitchen-recs">
           {kitchens[0].recommended.map((item) => (
-            <a class="rec-chip" href={`/products/${item.slug}/`} data-open-product={item.slug}>
+            <a class="rec-chip" href={withBase(`/products/${item.slug}/`)} data-open-product={item.slug}>
               <strong>{item.name}</strong>
               <span class="tabular">
                 {item.specs['Burner size'] || item.summary} · {formatPrice(item.price)}

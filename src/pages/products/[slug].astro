@@ -10,6 +10,7 @@ import {
   getProductSeries,
   products,
   totalWithGst,
+  withBase,
 } from '../../data/catalogue';
 
 export function getStaticPaths() {
@@ -34,9 +35,9 @@ const groupAnchor = p.group.toLowerCase().replaceAll(' ', '-');
 >
   <article class="wrap section item-page">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a>
+      <a href={withBase('/')}>Home</a>
       <span aria-hidden="true">/</span>
-      <a href={`/#${groupAnchor}`}>{p.group}</a>
+      <a href={withBase(`/#${groupAnchor}`)}>{p.group}</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{p.name}</span>
     </nav>
@@ -69,7 +70,7 @@ const groupAnchor = p.group.toLowerCase().replaceAll(' ', '-');
         </div>
 
         <div class="item-cta-row">
-          <a class="btn" href={`/?product=${encodeURIComponent(p.name)}#quote`}>
+          <a class="btn" href={withBase(`/?product=${encodeURIComponent(p.name)}#quote`)}>
             Request a quote for {p.name}
           </a>
           <a class="btn-secondary" href="tel:+919842236081">Call +91 98422 36081</a>
@@ -104,14 +105,14 @@ const groupAnchor = p.group.toLowerCase().replaceAll(' ', '-');
         <span class="eyebrow">PAIR WITH COOKWARE</span>
         <h2 id="compatible-heading" class="display-md">Recommended steel kadais for this burner size</h2>
         <div class="stove-grid">
-          {compatible.map((item) => <Card p={item} quoteBase="/contact/" />)}
+          {compatible.map((item) => <Card p={item} />)}
         </div>
       </section>
     )}
 
     <nav class="model-nav" aria-label="More products in this category">
       {prev ? (
-        <a class="model-nav-link" href={`/products/${prev.slug}/`}>
+        <a class="model-nav-link" href={withBase(`/products/${prev.slug}/`)}>
           <small class="muted">Previous in {p.group}</small>
           <strong>← {prev.name}</strong>
         </a>
@@ -119,7 +120,7 @@ const groupAnchor = p.group.toLowerCase().replaceAll(' ', '-');
         <span />
       )}
       {next && (
-        <a class="model-nav-link model-nav-next" href={`/products/${next.slug}/`}>
+        <a class="model-nav-link model-nav-next" href={withBase(`/products/${next.slug}/`)}>
           <small class="muted">Next in {p.group}</small>
           <strong>{next.name} →</strong>
         </a>

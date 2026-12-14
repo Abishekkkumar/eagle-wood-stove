@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { contact } from '../data/catalogue';
+import { baseUrl, contact, withBase } from '../data/catalogue';
 
 interface Props {
   title: string;
@@ -12,9 +12,10 @@ const {
   description = 'Explore Eagle Wood Stove, a Coimbatore smokeless wood-fired cooking equipment brand from Visa Machine Tools (40+ years in engineering). Compare models and request a quote.',
 } = Astro.props;
 
-const path = Astro.url.pathname;
-const isHome = path === '/';
-const prefix = isHome ? '' : '/';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const homePath = baseUrl || '/';
+const isHome = path === homePath;
+const prefix = isHome ? '' : `${baseUrl}/`;
 
 const navLinks = [
   { label: 'Home', hash: '#top' },
@@ -35,10 +36,10 @@ const navLinks = [
     <meta property="og:type" content="website" />
     <meta property="og:title" content={`${title} | ${contact.brand}`} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/assets/wood-and-steel-wide.webp" />
+    <meta property="og:image" content={withBase('/assets/wood-and-steel-wide.webp')} />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title} | {contact.brand}</title>
-    <link rel="icon" href="/assets/eagle-logo.webp" />
+    <link rel="icon" href={withBase('/assets/eagle-logo.webp')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -52,7 +53,7 @@ const navLinks = [
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand-logo" href={`${prefix}#top`} aria-label="Eagle Wood Stove home">
-          <img src="/assets/eagle-logo.webp" alt="Eagle Wood Stove" width="124" height="72" decoding="async" />
+          <img src={withBase('/assets/eagle-logo.webp')} alt="Eagle Wood Stove" width="124" height="72" decoding="async" />
         </a>
 
         <nav class="main-nav" aria-label="Main navigation">
@@ -204,8 +205,10 @@ const navLinks = [
       // Single-page active section tracking
       const sectionIds = ['top', 'kitchens', 'stoves', 'our-story', 'contact'];
       const sectionLinks = document.querySelectorAll<HTMLAnchorElement>('[data-section-link]');
+      const currentPath = location.pathname.replace(/\/$/, '') || '/';
+      const homeBase = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
-      if (location.pathname === '/' && sectionLinks.length > 0) {
+      if (currentPath === homeBase && sectionLinks.length > 0) {
         function syncActiveSection() {
           let active = 'top';
           const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;

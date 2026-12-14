@@ -1,5 +1,5 @@
 ---
-import { formatPrice, seriesComparison } from '../data/catalogue';
+import { formatPrice, seriesComparison, withBase } from '../data/catalogue';
 ---
 
 <section class="compare-block" aria-labelledby="compare-heading">
@@ -30,7 +30,7 @@ import { formatPrice, seriesComparison } from '../data/catalogue';
         {seriesComparison.map((row) => (
           <tr>
             <td>
-              <a href={`/products/${row.anchorSlug}/`} data-open-product={row.anchorSlug}>
+              <a href={withBase(`/products/${row.anchorSlug}/`)} data-open-product={row.anchorSlug}>
                 {row.series}
               </a>
             </td>

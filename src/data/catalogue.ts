@@ -1,5 +1,12 @@
 import entries from './products.json';
 
+export const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export const withBase = (path: string) => {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  return `${baseUrl}${clean}` || '/';
+};
+
 export type ProductGroup = 'Stoves' | 'Steel kadais' | 'Cast iron tawas';
 
 export type StoveSeries =

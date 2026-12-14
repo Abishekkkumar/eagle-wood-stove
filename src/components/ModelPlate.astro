@@ -4,6 +4,7 @@ import {
   getFootprintLabel,
   getProductCode,
   getProductSeries,
+  withBase,
   type Product,
 } from '../data/catalogue';
 
@@ -28,7 +29,14 @@ const weightText = p.specs['Weight'] || 'Weight on request';
 
 <div class:list={['spec-plate', { 'spec-plate--photo': Boolean(p.image), 'spec-plate--detail': detail }]}>
   {p.image ? (
-    <img src={p.image} alt={p.name} loading="lazy" decoding="async" width="720" height="450" />
+    <img
+      src={p.image.startsWith('/') ? withBase(p.image) : p.image}
+      alt={p.name}
+      loading="lazy"
+      decoding="async"
+      width="720"
+      height="450"
+    />
   ) : (
     <>
       <div class="spec-plate-head">

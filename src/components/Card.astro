@@ -4,6 +4,7 @@ import {
   formatPrice,
   getCardMeta,
   getProductSeries,
+  withBase,
   type Product,
 } from '../data/catalogue';
 
@@ -25,7 +26,7 @@ const burnerSize = p.specs['Burner size'] ? p.specs['Burner size'].replace(' in'
 >
   <a
     class="product-card-link"
-    href={`/products/${p.slug}/`}
+    href={withBase(`/products/${p.slug}/`)}
     data-open-product={p.slug}
     aria-label={`View specifications for ${p.name}`}
   >
