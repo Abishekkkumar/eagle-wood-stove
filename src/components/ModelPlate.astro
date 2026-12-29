@@ -11,9 +11,10 @@ import {
 interface Props {
   p: Product;
   detail?: boolean;
+  showCornerCode?: boolean;
 }
 
-const { p, detail = false } = Astro.props;
+const { p, detail = false, showCornerCode = false } = Astro.props;
 const code = getProductCode(p);
 const series = getProductSeries(p);
 const feedLabel = getFeedLabel(p);
@@ -25,18 +26,35 @@ const isTawa = p.group === 'Cast iron tawas';
 const burnerText = p.specs['Burner size'] || p.specs['Size'] || '';
 const liningText = p.specs['Ceramic lining'] ? `${p.specs['Ceramic lining']} ceramic` : null;
 const weightText = p.specs['Weight'] || 'Weight on request';
+const hoverShot = !detail && p.gallery && p.gallery.length > 0 ? p.gallery[0] : null;
 ---
 
-<div class:list={['spec-plate', { 'spec-plate--photo': Boolean(p.image), 'spec-plate--detail': detail }]}>
+<div class:list={['spec-plate', { 'spec-plate--photo': Boolean(p.image), 'spec-plate--detail': detail, 'spec-plate--has-hover': Boolean(hoverShot) }]}>
   {p.image ? (
-    <img
-      src={p.image.startsWith('/') ? withBase(p.image) : p.image}
-      alt={p.name}
-      loading="lazy"
-      decoding="async"
-      width="960"
-      height="600"
-    />
+    <>
+      <img
+        class="plate-img-primary"
+        src={p.image.startsWith('/') ? withBase(p.image) : p.image}
+        alt={p.name}
+        loading="lazy"
+        decoding="async"
+        width="960"
+        height="600"
+      />
+      {hoverShot && (
+        <img
+          class="plate-img-hover"
+          src={withBase(hoverShot.src)}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          width="800"
+          height="500"
+        />
+      )}
+      {showCornerCode && <span class="plate-corner-code mono">{code}</span>}
+    </>
   ) : (
     <>
       <div class="spec-plate-head">

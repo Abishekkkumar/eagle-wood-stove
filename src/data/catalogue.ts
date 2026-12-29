@@ -18,6 +18,11 @@ export type StoveSeries =
   | 'Steel Kadai'
   | 'Cast Iron Tawa';
 
+export interface GalleryImage {
+  src: string;
+  label: string;
+}
+
 export interface Product {
   name: string;
   slug: string;
@@ -26,7 +31,9 @@ export interface Product {
   gst: number;
   specs: Record<string, string>;
   summary: string;
+  tagline?: string;
   image: string | null;
+  gallery?: GalleryImage[];
 }
 
 export const products = entries as Product[];
@@ -51,6 +58,8 @@ export const formatTotal = (amount: number) =>
     maximumFractionDigits: 2,
   }).format(amount);
 
+export const toTelHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
+
 export const contact = {
   brand: 'Eagle Wood Stove',
   parentCompany: 'Visa Machine Tools',
@@ -58,8 +67,13 @@ export const contact = {
   email: 'eaglewoodstove@gmail.com',
   phones: ['+91 98422 36081', '+91 93632 02433'],
   primaryPhoneHref: 'tel:+919842236081',
-  whatsapp: '919842236081', // Primary contact in international format (digits only). Swap to '919363202433' if needed.
+  whatsapp: '919842236081',
   address: 'No. 23, Lakshmi Nagar, Vadavalli Road, Edayarpalayam, Coimbatore – 641025',
+  streetAddress: 'No. 23, Lakshmi Nagar, Vadavalli Road, Edayarpalayam',
+  city: 'Coimbatore',
+  region: 'Tamil Nadu',
+  postalCode: '641025',
+  country: 'IN',
 };
 
 export function getProductSeries(p: Product): StoveSeries {
@@ -116,19 +130,14 @@ export function getFootprintLabel(p: Product): string {
 
 export function getCardMeta(p: Product): string[] {
   const items: string[] = [];
-  if (p.specs['Burner size']) items.push(`${p.specs['Burner size']} burner`);
-  if (p.specs['Length'] && p.specs['Width'] && p.specs['Height']) {
-    items.push(
-      `${p.specs['Length'].replace(' in', '"')} × ${p.specs['Width'].replace(' in', '"')} × ${p.specs['Height'].replace(' in', '"')}`
-    );
-  } else if (p.specs['Length'] && p.specs['Width']) {
+  if (p.specs['Burner size']) items.push(`${p.specs['Burner size'].replace(' in', '"')} burner`);
+  else if (p.specs['Size']) items.push(`${p.specs['Size'].replace(' in', '"')} dia`);
+  else if (p.specs['Length'] && p.specs['Width']) {
     items.push(`${p.specs['Length']} × ${p.specs['Width']}`);
-  } else if (p.specs['Size']) {
-    items.push(`${p.specs['Size']} dia`);
   }
   if (p.specs['Weight']) items.push(p.specs['Weight']);
   if (p.specs['Ceramic lining']) items.push(`${p.specs['Ceramic lining']} lining`);
-  if (p.specs['Thickness']) items.push(`${p.specs['Thickness']} thick`);
+  else if (p.specs['Thickness']) items.push(`${p.specs['Thickness']} gauge`);
   return items;
 }
 
@@ -144,56 +153,3 @@ export function getCompatibleCookware(p: Product): Product[] {
   }
   return products.filter((x) => x.slug === 'steel-kadai-26-in');
 }
-
-export const seriesComparison = [
-  {
-    series: 'Nano',
-    burners: '6"',
-    height: '15"',
-    weights: '30 kg',
-    lining: 'Standard (unlisted)',
-    startingPrice: 12000,
-    idealFor: 'Home kitchens & small-batch cooking',
-    anchorSlug: 'nano',
-  },
-  {
-    series: 'Economy',
-    burners: '7", 9", 12"',
-    height: '19" – 24"',
-    weights: '55 – 110 kg',
-    lining: '50 mm on 012',
-    startingPrice: 16500,
-    idealFor: 'Value-focused homes, tea shops & small kitchens',
-    anchorSlug: 'economy-07',
-  },
-  {
-    series: 'Premium Regular',
-    burners: '7", 9"',
-    height: '24"',
-    weights: '70 – 85 kg',
-    lining: '25 mm – 50 mm',
-    startingPrice: 26000,
-    idealFor: 'Daily commercial cooking with heavier build & lining',
-    anchorSlug: 'premium-07-regular',
-  },
-  {
-    series: 'Premium Top Feeder',
-    burners: '7", 9", 12"',
-    height: '22" – 25"',
-    weights: '70 – 110 kg',
-    lining: '25 mm – 50 mm',
-    startingPrice: 28000,
-    idealFor: 'Continuous service needing convenient top wood feed',
-    anchorSlug: 'premium-07-top-feeder',
-  },
-  {
-    series: 'Kadai Stove (KS)',
-    burners: '6", 7", 9"',
-    height: '32" standing',
-    weights: '55 – 150 kg',
-    lining: '25 mm – 50 mm',
-    startingPrice: 18500,
-    idealFor: 'Dedicated standing-height hotel & catering kadai stations',
-    anchorSlug: 'kadai-stove-ks-15',
-  },
-];

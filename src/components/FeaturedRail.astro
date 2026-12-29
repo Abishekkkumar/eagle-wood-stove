@@ -1,0 +1,279 @@
+---
+import ModelPlate from './ModelPlate.astro';
+import {
+  formatPrice,
+  getCardMeta,
+  getProductSeries,
+  products,
+  withBase,
+} from '../data/catalogue';
+
+// Curated visually diverse order covering ALL 19 products
+const preferredOrder = [
+  'premium-09-top-feeder',
+  'kadai-stove-ks-20',
+  'cast-iron-tawa-4-ft',
+  'economy-012',
+  'kadai-stove-ks-25',
+  'premium-07-regular',
+  'economy-09',
+  'nano',
+  'premium-07-top-feeder',
+  'kadai-stove-ks-15',
+  'economy-07',
+  'premium-09-regular',
+  'premium-012-top-feeder',
+  'steel-kadai-17-in',
+  'steel-kadai-20-in',
+  'steel-kadai-24-in',
+  'steel-kadai-26-in',
+  'cast-iron-tawa-3-ft',
+  'cast-iron-tawa-fish-fry',
+];
+
+const orderedProducts = [
+  ...preferredOrder
+    .map((slug) => products.find((p) => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p)),
+  ...products.filter((p) => !preferredOrder.includes(p.slug)),
+];
+
+// Duplicate once for seamless infinite GPU marquee loop
+const loopItems = [...orderedProducts, ...orderedProducts];
+---
+
+<div class="feat-rail-block" data-featured-rail role="region" aria-roledescription="carousel" aria-label={`All ${orderedProducts.length} Eagle Wood Stove models`}>
+  <div class="feat-rail-meta-row">
+    <span class="feat-eyebrow mono">ALL {orderedProducts.length} MODELS</span>
+  </div>
+
+  <div class="feat-stage">
+    <button
+      type="button"
+      class="feat-arrow-btn feat-arrow-left"
+      data-rail-prev
+      aria-label="Scroll products left"
+    >
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+
+    <div class="feat-viewport feat-viewport--transform" data-rail-viewport>
+      <div class="feat-track" data-rail-track>
+        {loopItems.map((p, idx) => {
+          const isClone = idx >= orderedProducts.length;
+          const meta = getCardMeta(p);
+          return (
+            <a
+              class="feat-card"
+              href={withBase(`/products/${p.slug}/`)}
+              aria-hidden={isClone ? 'true' : undefined}
+              tabindex={isClone ? -1 : undefined}
+              draggable="false"
+            >
+              <div class="feat-card-media">
+                <ModelPlate p={p} showCornerCode={true} />
+              </div>
+
+              <div class="feat-card-body">
+                <span class="feat-card-series mono">{getProductSeries(p)}</span>
+                <h3>{p.name}</h3>
+                {p.tagline && <p class="feat-card-tagline">{p.tagline}</p>}
+                <p class="feat-card-meta mono muted">{meta.slice(0, 3).join(' · ')}</p>
+                <div class="feat-card-foot">
+                  <div class="feat-price-stack">
+                    <strong class="tabular">{formatPrice(p.price)}</strong>
+                    <span class="feat-gst">+ {p.gst}% GST</span>
+                  </div>
+                  <span class="feat-view-cta">View Details <span aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="feat-arrow-btn feat-arrow-right"
+      data-rail-next
+      aria-label="Scroll products right"
+    >
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-featured-rail]').forEach((root) => {
+    const viewport = root.querySelector<HTMLElement>('[data-rail-viewport]');
+    const track = root.querySelector<HTMLElement>('[data-rail-track]');
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-rail-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-rail-next]');
+    if (!viewport || !track) return;
+
+    let pos = 0;           // current horizontal offset in px (positive moves track LEFT)
+    let targetOffset = 0;  // smooth easing delta for arrow buttons
+    let hovered = false;
+    let touching = false;
+    let isDragging = false;
+    let dragMoved = false;
+    let startX = 0;
+    let startPos = 0;
+    let resumeTimer: number | undefined;
+    let lastTs = 0;
+    let rafId = 0;
+    const SPEED = 34; // px/sec — calm, effortless, easy-to-read glide
+
+    const halfWidth = () => {
+      const gap = 24;
+      const cards = track.querySelectorAll<HTMLElement>('.feat-card');
+      const halfCount = Math.floor(cards.length / 2);
+      if (halfCount <= 0) return track.scrollWidth / 2;
+      let w = 0;
+      for (let i = 0; i < halfCount; i += 1) {
+        w += cards[i].offsetWidth + gap;
+      }
+      return w;
+    };
+
+    const normalize = () => {
+      const half = halfWidth();
+      if (half <= 0) return;
+      pos = ((pos % half) + half) % half;
+    };
+
+    const render = () => {
+      track.style.transform = `translate3d(${-pos.toFixed(2)}px, 0, 0)`;
+    };
+
+    const scheduleResume = (ms = 2000) => {
+      if (resumeTimer) window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        touching = false;
+        lastTs = performance.now();
+      }, ms);
+    };
+
+    const tick = (now: number) => {
+      const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 0.016;
+      lastTs = now;
+
+      // Smoothly ease any queued arrow step
+      if (Math.abs(targetOffset) > 0.5) {
+        const step = targetOffset * Math.min(1, dt * 8.5);
+        pos += step;
+        targetOffset -= step;
+        normalize();
+      } else {
+        targetOffset = 0;
+        if (!hovered && !touching && !isDragging) {
+          pos += SPEED * dt;
+          normalize();
+        }
+      }
+
+      render();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    // Pause cleanly when hovering a card or arrow button
+    root.querySelectorAll<HTMLElement>('.feat-card, .feat-arrow-btn').forEach((el) => {
+      el.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') hovered = true;
+      });
+      el.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') {
+          hovered = false;
+          lastTs = performance.now();
+        }
+      });
+    });
+
+    // Mouse drag + touch swipe using unified pointer position
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      isDragging = true;
+      dragMoved = false;
+      startX = e.clientX;
+      startPos = pos;
+      targetOffset = 0;
+      if (e.pointerType !== 'mouse') {
+        if (resumeTimer) window.clearTimeout(resumeTimer);
+        touching = true;
+      }
+      viewport.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) dragMoved = true;
+      pos = startPos - dx;
+      normalize();
+      render();
+    });
+
+    const endDrag = (e: PointerEvent) => {
+      if (!isDragging) return;
+      isDragging = false;
+      viewport.classList.remove('is-dragging');
+      lastTs = performance.now();
+      if (e.pointerType !== 'mouse') scheduleTouch();
+    };
+    const scheduleTouch = () => scheduleResume(2200);
+
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
+    // Prevent opening link if user was dragging the rail
+    viewport.addEventListener(
+      'click',
+      (e) => {
+        if (dragMoved) {
+          e.preventDefault();
+          e.stopPropagation();
+          dragMoved = false;
+        }
+      },
+      true
+    );
+
+    // Mouse wheel / trackpad horizontal swipe support
+    viewport.addEventListener(
+      'wheel',
+      (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+          e.preventDefault();
+          pos += e.deltaX;
+          normalize();
+          render();
+          touching = true;
+          scheduleResume(1800);
+        }
+      },
+      { passive: false }
+    );
+
+    // Floating Left / Right arrow buttons
+    const stepBy = (dir: number) => {
+      const card = track.querySelector<HTMLElement>('.feat-card');
+      const delta = (card ? card.offsetWidth + 24 : 364) * dir;
+      targetOffset += delta;
+      touching = true;
+      scheduleResume(2600);
+    };
+
+    prevBtn?.addEventListener('click', () => stepBy(-1));
+    nextBtn?.addEventListener('click', () => stepBy(1));
+
+    render();
+    lastTs = performance.now();
+    rafId = requestAnimationFrame(tick);
+    window.addEventListener('pagehide', () => cancelAnimationFrame(rafId));
+  });
+</script>

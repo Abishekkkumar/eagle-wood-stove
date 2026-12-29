@@ -13,7 +13,22 @@
       "Weight": "30 kg"
     },
     "summary": "6 in burner",
-    "image": "/assets/products/nano.webp"
+    "image": "/assets/products/nano.webp",
+    "tagline": "Compact LPG alternative for daily home cooking",
+    "gallery": [
+      {
+        "src": "/assets/products/gallery/nano-top.webp",
+        "label": "3/4 Top View"
+      },
+      {
+        "src": "/assets/products/gallery/nano-ash.webp",
+        "label": "Ash Tray"
+      },
+      {
+        "src": "/assets/products/gallery/nano-blower.webp",
+        "label": "Side & Blower"
+      }
+    ]
   },
   {
     "name": "Economy 07",
@@ -29,7 +44,22 @@
       "Weight": "55 kg"
     },
     "summary": "7 in burner",
-    "image": "/assets/products/economy-07.webp"
+    "image": "/assets/products/economy-07.webp",
+    "tagline": "Value tabletop stove for small kitchens & tea shops",
+    "gallery": [
+      {
+        "src": "/assets/products/gallery/economy-07-door.webp",
+        "label": "Wood Feed Door"
+      },
+      {
+        "src": "/assets/products/gallery/economy-07-ash.webp",
+        "label": "Ash Tray"
+      },
+      {
+        "src": "/assets/products/gallery/economy-07-top.webp",
+        "label": "Top Burner"
+      }
+    ]
   },
   {
     "name": "Economy 09",
@@ -45,7 +75,18 @@
       "Weight": "70 kg"
     },
     "summary": "9 in burner",
-    "image": "/assets/products/economy-09.webp"
+    "image": "/assets/products/economy-09.webp",
+    "tagline": "Wide 9\" flame for mid-size family & hotel batches",
+    "gallery": [
+      {
+        "src": "/assets/products/gallery/economy-09-control.webp",
+        "label": "Blower Control"
+      },
+      {
+        "src": "/assets/products/gallery/economy-09-ash.webp",
+        "label": "Ash Tray"
+      }
+    ]
   },
   {
     "name": "Economy 012",
@@ -62,7 +103,26 @@
       "Ceramic lining": "50 mm"
     },
     "summary": "12 in burner",
-    "image": "/assets/products/economy-012.webp"
+    "image": "/assets/products/economy-012.webp",
+    "tagline": "Bulk 12\" burner with 50 mm ceramic lining",
+    "gallery": [
+      {
+        "src": "/assets/products/gallery/economy-012-bare.webp",
+        "label": "Rear / Bare Unit"
+      },
+      {
+        "src": "/assets/products/gallery/economy-012-door.webp",
+        "label": "Wood Feed Door"
+      },
+      {
+        "src": "/assets/products/gallery/economy-012-ash.webp",
+        "label": "Ash Tray"
+      },
+      {
+        "src": "/assets/products/gallery/economy-012-top.webp",
+        "label": "Top Burner"
+      }
+    ]
   },
   {
     "name": "Premium 07 Regular",
@@ -79,7 +139,22 @@
       "Ceramic lining": "25 mm"
     },
     "summary": "7 in burner",
-    "image": "/assets/products/premium-07-regular.webp"
+    "image": "/assets/products/premium-07-regular.webp",
+    "tagline": "Heavier stainless-clad build with 25 mm lining",
+    "gallery": [
+      {
+        "src": "/assets/products/gallery/premium-07-regular-rear.webp",
+        "label": "Rear & Blower"
+      },
+      {
+        "src": "/assets/products/gallery/premium-07-regular-door.webp",
+        "label": "Wood Feed Door"
+      },
+      {
+        "src": "/assets/products/gallery/premium-07-regular-top.webp",
+        "label": "Top Burner"
+      }
+    ]
   },
   {
     "name": "Premium 09 Regular",
@@ -96,7 +171,26 @@
       "Ceramic lining": "50 mm"
     },
     "summary": "9 in burner",
-    "image": "/assets/products/premium-09-regular.webp"
+    "image": "/assets/products/premium-09-regular.webp",
+    "tagline": "Daily commercial workhorse with 50 mm lining",
+    "gallery": [
+      {
+        "src": "/assets/products/gallery/premium-09-regular-rear.webp",
+        "label": "Rear & Blower"
+      },
+      {
+        "src": "/assets/products/gallery/premium-09-regular-door.webp",
+        "label": "Wood Feed Door"
+      },
+      {
+        "src": "/assets/products/gallery/premium-09-regular-ash.webp",
+        "label": "Ash Tray"
+      },
+      {
+        "src": "/assets/products/gallery/premium-09-regular-top.webp",
+        "label": "Top Burner"
+      }
+    ]
   },
   {
     "name": "Premium 07 Top Feeder",
@@ -113,7 +207,22 @@
       "Ceramic lining": "25 mm"
     },
     "summary": "7 in burner",
-    "image": "/assets/products/premium-07-top-feeder.webp"
+    "image": "/assets/products/premium-07-top-feeder.webp",
+    "tagline": "Top-load wood feed for uninterrupted service",
+    "gallery": [
+      {
+        "src": "/assets/products/gallery/premium-07-top-feeder-rear.webp",
+        "label": "Rear & Blower"
+      },
+      {
+        "src": "/assets/products/gallery/premium-07-top-feeder-chute.webp",
+        "label": "Top Feed Chute"
+      },
+      {
+        "src": "/assets/products/gallery/premium-07-top-feeder-ash.webp",
+        "label": "Ash Tray"
+      }
+    ]
   },
   {
     "name": "Premium 09 Top Feeder",
@@ -130,7 +239,26 @@
       "Ceramic lining": "50 mm"
     },
     "summary": "9 in burner",
-    "image": "/assets/products/premium-09-top-feeder.webp"
+    "image": "/assets/products/premium-09-top-feeder.webp",
+    "tagline": "Continuous top-feed heat for peak hotel hours",
+    "gallery": [
+      {
+        "src": "/assets/products/gallery/premium-09-top-feeder-rear.webp",
+        "label": "Rear & Blower"
+      },
+      {
+        "src": "/assets/products/gallery/premium-09-top-feeder-chute.webp",
+        "label": "Top Feed Chute"
+      },
+      {
+        "src": "/assets/products/gallery/premium-09-top-feeder-ash.webp",
+        "label": "Ash Tray"
+      },
+      {
+        "src": "/assets/products/gallery/premium-09-top-feeder-top.webp",
+        "label": "Top Burner"
+      }
+    ]
   },
   {
     "name": "Premium 012 Top Feeder",
@@ -147,7 +275,9 @@
       "Ceramic lining": "50 mm"
     },
     "summary": "12 in burner",
-    "image": null
+    "image": null,
+    "tagline": "Highest-output 12\" top-feed commercial stove",
+    "gallery": []
   },
   {
     "name": "Kadai Stove KS-15",
@@ -164,7 +294,26 @@
       "Ceramic lining": "25 mm"
     },
     "summary": "6 in burner",
-    "image": "/assets/products/kadai-stove-ks-15.webp"
+    "image": "/assets/products/kadai-stove-ks-15.webp",
+    "tagline": "Compact 32\" standing station for quick frying",
+    "gallery": [
+      {
+        "src": "/assets/products/gallery/kadai-stove-ks-15-front.webp",
+        "label": "Front Panel"
+      },
+      {
+        "src": "/assets/products/gallery/kadai-stove-ks-15-top.webp",
+        "label": "Top Burner"
+      },
+      {
+        "src": "/assets/products/gallery/kadai-stove-ks-15-blower.webp",
+        "label": "Blower & Valve"
+      },
+      {
+        "src": "/assets/products/gallery/kadai-stove-ks-15-ash.webp",
+        "label": "Ash Tray"
+      }
+    ]
   },
   {
     "name": "Kadai Stove KS-20",
@@ -181,7 +330,26 @@
       "Ceramic lining": "25 mm"
     },
     "summary": "7 in burner",
-    "image": "/assets/products/kadai-stove-ks-20.webp"
+    "image": "/assets/products/kadai-stove-ks-20.webp",
+    "tagline": "Balanced 32\" hotel kadai station, 25 mm lining",
+    "gallery": [
+      {
+        "src": "/assets/products/gallery/kadai-stove-ks-20-angle.webp",
+        "label": "3/4 Angle"
+      },
+      {
+        "src": "/assets/products/gallery/kadai-stove-ks-20-control.webp",
+        "label": "Blower & Control"
+      },
+      {
+        "src": "/assets/products/gallery/kadai-stove-ks-20-chute.webp",
+        "label": "Wood Feed Chute"
+      },
+      {
+        "src": "/assets/products/gallery/kadai-stove-ks-20-ash.webp",
+        "label": "Ash Tray"
+      }
+    ]
   },
   {
     "name": "Kadai Stove KS-25",
@@ -198,7 +366,22 @@
       "Ceramic lining": "50 mm"
     },
     "summary": "9 in burner",
-    "image": "/assets/products/kadai-stove-ks-25.webp"
+    "image": "/assets/products/kadai-stove-ks-25.webp",
+    "tagline": "Heavy 150 kg catering station, 50 mm lining",
+    "gallery": [
+      {
+        "src": "/assets/products/gallery/kadai-stove-ks-25-control.webp",
+        "label": "Blower & Control"
+      },
+      {
+        "src": "/assets/products/gallery/kadai-stove-ks-25-top.webp",
+        "label": "Burner Chamber"
+      },
+      {
+        "src": "/assets/products/gallery/kadai-stove-ks-25-ash.webp",
+        "label": "Ash Tray"
+      }
+    ]
   },
   {
     "name": "Steel Kadai · 17 in",
@@ -212,7 +395,9 @@
       "Thickness": "3 mm"
     },
     "summary": "3 mm thick",
-    "image": null
+    "image": null,
+    "tagline": "Everyday 3 mm heavy-gauge stainless kadai",
+    "gallery": []
   },
   {
     "name": "Steel Kadai · 20 in",
@@ -226,7 +411,9 @@
       "Thickness": "3 mm"
     },
     "summary": "3 mm thick",
-    "image": null
+    "image": null,
+    "tagline": "Mid-size 3 mm kadai matched to 7\" burners",
+    "gallery": []
   },
   {
     "name": "Steel Kadai · 24 in",
@@ -240,7 +427,9 @@
       "Thickness": "4 mm"
     },
     "summary": "4 mm thick",
-    "image": null
+    "image": null,
+    "tagline": "Thick 4 mm commercial kadai for 9\" burners",
+    "gallery": []
   },
   {
     "name": "Steel Kadai · 26 in",
@@ -254,7 +443,9 @@
       "Thickness": "4 mm"
     },
     "summary": "4 mm thick",
-    "image": null
+    "image": null,
+    "tagline": "Extra-large 4 mm bulk cooking kadai",
+    "gallery": []
   },
   {
     "name": "Cast Iron Tawa · 4 ft",
@@ -269,7 +460,14 @@
       "Weight": "180 kg"
     },
     "summary": "4 ft × 2.5 ft",
-    "image": "/assets/products/cast-iron-tawa-4-ft.webp"
+    "image": "/assets/products/cast-iron-tawa-4-ft.webp",
+    "tagline": "Heavy 180 kg commercial flat griddle plate",
+    "gallery": [
+      {
+        "src": "/assets/products/gallery/cast-iron-tawa-4-ft-base.webp",
+        "label": "Ribbed Base"
+      }
+    ]
   },
   {
     "name": "Cast Iron Tawa · 3 ft",
@@ -284,7 +482,9 @@
       "Weight": "85 kg"
     },
     "summary": "3 ft × 2.25 ft",
-    "image": null
+    "image": null,
+    "tagline": "Compact commercial cast iron dosa & fry plate",
+    "gallery": []
   },
   {
     "name": "Cast Iron Tawa · Fish Fry",
@@ -297,6 +497,8 @@
       "Width": "18 in"
     },
     "summary": "18 in × 18 in",
-    "image": null
+    "image": null,
+    "tagline": "18\" square plate for street & snack counters",
+    "gallery": []
   }
 ]

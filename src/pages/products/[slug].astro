@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ModelPlate from '../../components/ModelPlate.astro';
 import Card from '../../components/Card.astro';
 import {
+  contact,
   formatPrice,
   formatTotal,
   getCompatibleCookware,
@@ -20,35 +21,100 @@ export function getStaticPaths() {
 const { p } = Astro.props;
 const series = getProductSeries(p);
 const code = getProductCode(p);
-const siblings = products.filter((item) => item.group === p.group);
-const index = siblings.findIndex((item) => item.slug === p.slug);
-const prev = siblings[index - 1];
-const next = siblings[index + 1];
+const siblings = products.filter((item) => item.group === p.group && item.slug !== p.slug);
 const compatible = getCompatibleCookware(p);
 const singleInclGst = totalWithGst(p.price, p.gst, 1);
-const groupAnchor = p.group.toLowerCase().replaceAll(' ', '-');
+const siteOrigin = Astro.site ?? new URL('https://abishekkkumar.github.io');
+const productLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.name,
+  sku: code,
+  description: p.tagline || p.summary,
+  brand: { '@type': 'Brand', name: contact.brand },
+  manufacturer: { '@type': 'Organization', name: contact.parentCompany },
+  ...(p.image ? { image: new URL(withBase(p.image), siteOrigin).toString() } : {}),
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'INR',
+    price: p.price,
+    availability: 'https://schema.org/InStock',
+    url: new URL(withBase(`/products/${p.slug}/`), siteOrigin).toString(),
+  },
+};
+
+const gallery = [
+  ...(p.image ? [{ src: withBase(p.image), label: 'Front View' }] : []),
+  ...(p.gallery || []).map((g) => ({ src: withBase(g.src), label: g.label })),
+];
+
+const initialWaText = `Hello Eagle Wood Stove, I would like a quote.\nProduct: ${p.name}\nQuantity: 1\nEstimated total: ${formatTotal(singleInclGst)} (incl. ${p.gst}% GST)`;
+const initialWaHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(initialWaText)}`;
+
+const productMeta = JSON.stringify({
+  name: p.name,
+  price: p.price,
+  gst: p.gst,
+  wa: contact.whatsapp,
+  base: withBase('/'),
+});
 ---
 
 <Base
   title={`${p.name} · ${p.group}`}
   description={`Eagle ${p.name} specifications (${p.summary}) and price (${formatPrice(p.price)} + ${p.gst}% GST). Request a quote from Eagle Wood Stove, Coimbatore.`}
+  ogImage={p.image || undefined}
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
   <article class="wrap section item-page">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href={withBase('/')}>Home</a>
       <span aria-hidden="true">/</span>
-      <a href={withBase(`/#${groupAnchor}`)}>{p.group}</a>
+      <a href={withBase('/#stoves')}>{p.group}</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{p.name}</span>
     </nav>
 
     <div class="item-grid">
       <figure class="item-figure">
-        <ModelPlate p={p} detail />
-        {!p.image && (
-          <figcaption class="muted">
-            Technical specification view ({code}) — studio product photograph coming soon.
-          </figcaption>
+        {gallery.length > 0 ? (
+          <div class="detail-gallery" data-detail-gallery>
+            <div class="detail-stage">
+              <img
+                id="detail-main-img"
+                src={gallery[0].src}
+                alt={`${p.name} — ${gallery[0].label}`}
+                width="960"
+                height="600"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <span class="drawer-stage-label mono" id="detail-img-label">{gallery[0].label}</span>
+            </div>
+            {gallery.length > 1 && (
+              <div class="drawer-thumbs" role="group" aria-label="Product views">
+                {gallery.map((g, i) => (
+                  <button
+                    type="button"
+                    class="drawer-thumb"
+                    aria-pressed={i === 0 ? 'true' : 'false'}
+                    data-src={g.src}
+                    data-label={g.label}
+                    title={g.label}
+                  >
+                    <img src={g.src} alt={g.label} width="76" height="48" loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          <>
+            <ModelPlate p={p} detail />
+            <figcaption class="muted">
+              Technical specification view ({code}) — studio product photograph coming soon.
+            </figcaption>
+          </>
         )}
       </figure>
 
@@ -59,21 +125,58 @@ const groupAnchor = p.group.toLowerCase().replaceAll(' ', '-');
         </div>
 
         <h1 class="display-xl">{p.name}</h1>
+        {p.tagline && <p class="item-tagline muted">{p.tagline}</p>}
 
-        <div class="item-price-box">
-          <div class="item-price-main tabular">
-            {formatPrice(p.price)} <small>+ {p.gst}% GST</small>
+        <div class="drawer-pricing detail-pricing-box">
+          <div class="drawer-price-row">
+            <div>
+              <div class="item-price-main tabular">
+                {formatPrice(p.price)} <small>+ {p.gst}% GST</small>
+              </div>
+              <p class="muted tabular detail-total-line" id="detail-total-line">
+                Est. 1 unit incl. GST: <strong>{formatTotal(singleInclGst)}</strong> (ex-works Coimbatore)
+              </p>
+            </div>
+            <div class="qty-stepper" aria-label="Quantity">
+              <button type="button" id="detail-qty-dec" aria-label="Decrease quantity">−</button>
+              <span class="tabular" id="detail-qty-val">1</span>
+              <button type="button" id="detail-qty-inc" aria-label="Increase quantity">+</button>
+            </div>
           </div>
-          <p class="muted tabular">
-            Estimated 1 unit total incl. GST: <strong>{formatTotal(singleInclGst)}</strong> (ex-works Coimbatore)
-          </p>
         </div>
 
-        <div class="item-cta-row">
-          <a class="btn" href={withBase(`/?product=${encodeURIComponent(p.name)}#quote`)}>
-            Request a quote for {p.name}
+        {compatible.length > 0 && (
+          <div class="detail-pair-box">
+            <span class="drawer-sub-eyebrow mono">PAIR WITH STEEL KADAI (OPTIONAL)</span>
+            <div class="drawer-pair-list" data-detail-pairs>
+              {compatible.map((c) => (
+                <label class="pair-option">
+                  <input
+                    type="checkbox"
+                    data-pair-name={c.name}
+                    data-pair-price={c.price}
+                    data-pair-gst={c.gst}
+                  />
+                  <span>
+                    <strong>{c.name}</strong>
+                    <small class="muted tabular">+ {formatPrice(c.price)} + {c.gst}% GST</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="detail-cta-stack">
+          <a class="btn detail-wa-btn" id="detail-wa-btn" href={initialWaHref} target="_blank" rel="noopener noreferrer">
+            Enquire on WhatsApp →
           </a>
-          <a class="btn-secondary" href="tel:+919842236081">Call +91 98422 36081</a>
+          <div class="drawer-cta-row">
+            <a class="btn-secondary" id="detail-quote-link" href={withBase(`/?product=${encodeURIComponent(p.name)}#quote`)}>
+              Fill Quote Form
+            </a>
+            <a class="btn-secondary" href={contact.primaryPhoneHref}>Call {contact.phones[0]}</a>
+          </div>
         </div>
 
         <h2 class="display-md spec-heading">Specifications</h2>
@@ -93,41 +196,120 @@ const groupAnchor = p.group.toLowerCase().replaceAll(' ', '-');
           {p.group === 'Stoves' && !p.specs['Ceramic lining'] && (
             <div class="spec-row">
               <dt>Ceramic lining</dt>
-              <dd class="muted">Not listed in spec sheet</dd>
+              <dd class="muted">Standard / unlisted</dd>
             </div>
           )}
         </dl>
       </div>
     </div>
 
-    {compatible.length > 0 && (
-      <section class="compatible-section" aria-labelledby="compatible-heading">
-        <span class="eyebrow">PAIR WITH COOKWARE</span>
-        <h2 id="compatible-heading" class="display-md">Recommended steel kadais for this burner size</h2>
-        <div class="stove-grid">
-          {compatible.map((item) => <Card p={item} />)}
+    {siblings.length > 0 && (
+      <section class="related-rail-section" aria-labelledby="related-heading">
+        <div class="related-rail-head">
+          <div>
+            <span class="eyebrow">KEEP EXPLORING</span>
+            <h2 id="related-heading" class="display-md">More in {p.group}</h2>
+          </div>
+          <a class="showroom-view-link" href={withBase('/#stoves')}>All 19 models →</a>
+        </div>
+        <div class="swipe-rail" aria-label={`More products in ${p.group}`}>
+          {siblings.slice(0, 8).map((item) => (
+            <div class="swipe-rail-item">
+              <Card p={item} />
+            </div>
+          ))}
         </div>
       </section>
     )}
-
-    <nav class="model-nav" aria-label="More products in this category">
-      {prev ? (
-        <a class="model-nav-link" href={withBase(`/products/${prev.slug}/`)}>
-          <small class="muted">Previous in {p.group}</small>
-          <strong>← {prev.name}</strong>
-        </a>
-      ) : (
-        <span />
-      )}
-      {next && (
-        <a class="model-nav-link model-nav-next" href={withBase(`/products/${next.slug}/`)}>
-          <small class="muted">Next in {p.group}</small>
-          <strong>{next.name} →</strong>
-        </a>
-      )}
-    </nav>
   </article>
+
+  <script id="detail-product-meta" type="application/json" set:html={productMeta}></script>
 </Base>
+
+<script>
+  // Multi-angle gallery switcher
+  const mainImg = document.querySelector<HTMLImageElement>('#detail-main-img');
+  const labelEl = document.querySelector<HTMLElement>('#detail-img-label');
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-detail-gallery] .drawer-thumb');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (mainImg && btn.dataset.src) mainImg.src = btn.dataset.src;
+      if (labelEl && btn.dataset.label) labelEl.textContent = btn.dataset.label;
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+
+  // Live qty stepper + 1-click Steel Kadai pairing + WhatsApp CTA
+  const meta = JSON.parse(document.querySelector('#detail-product-meta')?.textContent || '{}');
+  const qtyVal = document.querySelector<HTMLElement>('#detail-qty-val');
+  const qtyDec = document.querySelector<HTMLButtonElement>('#detail-qty-dec');
+  const qtyInc = document.querySelector<HTMLButtonElement>('#detail-qty-inc');
+  const totalLine = document.querySelector<HTMLElement>('#detail-total-line');
+  const waBtn = document.querySelector<HTMLAnchorElement>('#detail-wa-btn');
+  const pairInputs = document.querySelectorAll<HTMLInputElement>('[data-detail-pairs] input[type="checkbox"]');
+
+  const inr = new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  });
+
+  let qty = 1;
+  let pair: { name: string; price: number; gst: number } | null = null;
+
+  function syncPrice() {
+    const baseTotal = (meta.price * qty * (100 + meta.gst)) / 100;
+    const addonTotal = pair ? (pair.price * qty * (100 + pair.gst)) / 100 : 0;
+    const grand = baseTotal + addonTotal;
+    if (qtyVal) qtyVal.textContent = String(qty);
+    if (totalLine) {
+      const txt = pair
+        ? `Est. ${qty}× incl. GST + ${pair.name}: `
+        : `Est. ${qty} unit${qty > 1 ? 's' : ''} incl. ${meta.gst}% GST: `;
+      const strong = document.createElement('strong');
+      strong.textContent = inr.format(grand);
+      totalLine.replaceChildren(txt, strong, ' (ex-works Coimbatore)');
+    }
+    if (waBtn && meta.wa) {
+      const lines = [
+        'Hello Eagle Wood Stove, I would like a quote.',
+        `Product: ${meta.name}`,
+        `Quantity: ${qty}`,
+      ];
+      if (pair) lines.push(`Paired cookware: ${pair.name} (×${qty})`);
+      lines.push(`Estimated total: ${inr.format(grand)} (incl. GST)`);
+      waBtn.href = `https://wa.me/${meta.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+  }
+
+  qtyDec?.addEventListener('click', () => {
+    if (qty > 1) {
+      qty -= 1;
+      syncPrice();
+    }
+  });
+  qtyInc?.addEventListener('click', () => {
+    if (qty < 99) {
+      qty += 1;
+      syncPrice();
+    }
+  });
+  pairInputs.forEach((input) => {
+    input.addEventListener('change', () => {
+      pairInputs.forEach((other) => {
+        if (other !== input) other.checked = false;
+      });
+      pair = input.checked
+        ? {
+            name: input.dataset.pairName || '',
+            price: Number(input.dataset.pairPrice || 0),
+            gst: Number(input.dataset.pairGst || 18),
+          }
+        : null;
+      syncPrice();
+    });
+  });
+</script>
 
 <style>
   .breadcrumb {
@@ -145,9 +327,22 @@ const groupAnchor = p.group.toLowerCase().replaceAll(' ', '-');
   }
   .item-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     gap: clamp(28px, 5vw, 56px);
     align-items: start;
+  }
+  .detail-stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #efede8;
+    border: 1px solid var(--border-subtle);
+  }
+  .detail-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .item-figure figcaption {
     margin-top: 10px;
@@ -160,14 +355,14 @@ const groupAnchor = p.group.toLowerCase().replaceAll(' ', '-');
     margin-bottom: 10px;
   }
   .item-summary h1 {
-    margin-bottom: 14px;
+    margin-bottom: 8px;
   }
-  .item-price-box {
-    padding: 14px 16px;
-    background: var(--bg-hearth-stone);
-    border-left: 3px solid var(--brand-crimson);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    margin-bottom: 20px;
+  .item-tagline {
+    font-size: 1.02rem;
+    margin-bottom: 18px;
+  }
+  .detail-pricing-box {
+    margin-bottom: 18px;
   }
   .item-price-main {
     font-size: 1.7rem;
@@ -179,15 +374,22 @@ const groupAnchor = p.group.toLowerCase().replaceAll(' ', '-');
     font-weight: 500;
     color: var(--ink-muted);
   }
-  .item-price-box p {
+  .detail-total-line {
     margin-top: 4px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
-  .item-cta-row {
-    display: flex;
-    flex-wrap: wrap;
+  .detail-pair-box {
+    margin-bottom: 18px;
+  }
+  .detail-cta-stack {
+    display: grid;
     gap: 10px;
     margin-bottom: 28px;
+  }
+  .detail-wa-btn {
+    width: 100%;
+    min-height: 50px;
+    font-size: 1rem;
   }
   .spec-heading {
     margin-bottom: 12px;
@@ -213,39 +415,20 @@ const groupAnchor = p.group.toLowerCase().replaceAll(' ', '-');
   .spec-row dd {
     font-weight: 600;
   }
-  .compatible-section {
-    margin-top: 52px;
-    padding-top: 36px;
+  .related-rail-section {
+    margin-top: 64px;
+    padding-top: 38px;
     border-top: 1px solid var(--border-subtle);
   }
-  .compatible-section h2 {
-    margin-top: 8px;
-    margin-bottom: 20px;
-  }
-  .model-nav {
-    margin-top: 48px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border-subtle);
+  .related-rail-head {
     display: flex;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 16px;
+    margin-bottom: 20px;
   }
-  .model-nav-link {
-    display: grid;
-    gap: 3px;
-    padding: 12px 16px;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    background: var(--bg-surface-pure);
-    text-decoration: none;
-    min-width: 180px;
-  }
-  .model-nav-link:hover {
-    border-color: var(--brand-crimson);
-  }
-  .model-nav-next {
-    text-align: right;
-    margin-left: auto;
+  .related-rail-head h2 {
+    margin-top: 6px;
   }
   @media (max-width: 860px) {
     .item-grid {

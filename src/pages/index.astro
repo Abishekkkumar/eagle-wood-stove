@@ -1,443 +1,358 @@
 ---
 import Base from '../layouts/Base.astro';
-import KitchenFinder from '../components/KitchenFinder.astro';
-import CatalogueBrowser from '../components/CatalogueBrowser.astro';
-import SeriesCompare from '../components/SeriesCompare.astro';
-import BuyingGuide from '../components/BuyingGuide.astro';
+import FeaturedRail from '../components/FeaturedRail.astro';
 import Quote from '../components/Quote.astro';
-import {
-  contact,
-  formatPrice,
-  formatTotal,
-  getCompatibleCookware,
-  getProductCode,
-  getProductSeries,
-  products,
-  totalWithGst,
-  withBase,
-} from '../data/catalogue';
+import { contact, products, withBase } from '../data/catalogue';
 
-const modalCatalog = Object.fromEntries(
-  products.map((p) => [
-    p.slug,
-    {
-      name: p.name,
-      slug: p.slug,
-      group: p.group,
-      code: getProductCode(p),
-      series: getProductSeries(p),
-      priceFormatted: formatPrice(p.price),
-      gst: p.gst,
-      singleTotalFormatted: formatTotal(totalWithGst(p.price, p.gst, 1)),
-      image: p.image ? withBase(p.image) : null,
-      specs: p.specs,
-      compatible: getCompatibleCookware(p).map((c) => ({
-        name: c.name,
-        slug: c.slug,
-        priceFormatted: formatPrice(c.price),
-        summary: c.summary,
-      })),
-    },
-  ])
-);
+const siteOrigin = Astro.site ?? new URL('https://abishekkkumar.github.io');
+const localBusinessLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: contact.brand,
+  parentOrganization: { '@type': 'Organization', name: contact.parentCompany },
+  url: new URL(withBase('/'), siteOrigin).toString(),
+  image: new URL(withBase('/assets/hero-hearth.webp'), siteOrigin).toString(),
+  email: contact.email,
+  telephone: contact.phones[0],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: contact.streetAddress,
+    addressLocality: contact.city,
+    addressRegion: contact.region,
+    postalCode: contact.postalCode,
+    addressCountry: contact.country,
+  },
+};
 ---
 
 <Base title="Smokeless wood-fired cooking stoves in Coimbatore">
-  <section class="hero wrap section">
-    <div class="hero-copy">
-      <div class="hero-badges">
-        <span class="eyebrow">COIMBATORE · VISA MACHINE TOOLS</span>
-        <span class="badge badge-eco">Low-smoke · LPG-free cooking</span>
-      </div>
-      <h1 class="display-xl">Smokeless wood-fired stoves engineered to cut fuel costs.</h1>
-      <p class="hero-lead muted">
-        Built in Coimbatore by <strong>{contact.parentCompany}</strong> for households, hotels, tea shops, and catering kitchens. Designed as a cleaner, lower-cost alternative to LPG and conventional firewood stoves while preserving traditional cooking taste.
-      </p>
-      <ul class="hero-points">
-        <li>Stated fuel savings up to <strong>80% vs. LPG</strong> &amp; <strong>50% vs. conventional firewood</strong> (company profile)</li>
-        <li><strong>{products.length} standard models</strong> — 12 stoves (5% GST), 4 steel kadais &amp; 3 cast iron tawas (18% GST)</li>
-      </ul>
-      <div class="hero-actions">
-        <a class="btn" href="#stoves">Explore {products.length} models</a>
-        <a class="btn-secondary" href="#quote">Request a quote</a>
-      </div>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(localBusinessLd)} />
+  <section class="hero-stage" aria-label="Eagle Wood Stove introduction">
+    <div class="hero-bg" aria-hidden="true">
+      <img
+        src={withBase('/assets/hero-hearth.webp')}
+        width="1920"
+        height="1080"
+        fetchpriority="high"
+        decoding="async"
+        alt=""
+      />
     </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
 
-    <figure class="hero-media">
-      <picture>
-        <source
-          media="(max-width:650px)"
-          srcset={withBase('/assets/wood-and-steel-mobile.webp')}
-          width="334"
-          height="232"
-        />
-        <img
-          src={withBase('/assets/wood-and-steel-wide.webp')}
-          width="1053"
-          height="389"
-          fetchpriority="high"
-          alt="Split firewood beside a brushed steel plate lit with warm hearth light"
-        />
-      </picture>
-      <figcaption>
-        <span>In-house foundry &amp; steel fabrication · Coimbatore</span>
-        <span class="mono">6" – 12" BURNERS</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <section class="proof-band" aria-label="Manufacturing credentials">
-    <div class="wrap proof-grid">
-      <div class="proof-item">
-        <strong>40+ Years</strong>
-        <span>Industrial engineering heritage via parent company {contact.parentCompany}</span>
-      </div>
-      <div class="proof-item">
-        <strong>35+ Years</strong>
-        <span>Reputation in aluminium mould boxes for the Indian foundry industry</span>
-      </div>
-      <div class="proof-item">
-        <strong>In-House</strong>
-        <span>Own foundry, fabrication units &amp; quality control in Coimbatore</span>
-      </div>
-      <div class="proof-item">
-        <strong>Dual Market</strong>
-        <span>Compact 30 kg home stoves up to 180 kg commercial cast iron tawas</span>
-      </div>
-    </div>
-  </section>
-
-  <KitchenFinder quoteHref="#quote" />
-
-  <section class="wrap section" id="stoves" aria-labelledby="catalogue-heading">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">COMPLETE RANGE</span>
-        <h2 id="catalogue-heading" class="display-lg">Stoves, Steel Kadais &amp; Cast Iron Tawas</h2>
-        <p class="muted">
-          Filter by category, series, or burner diameter. Click any model to inspect its complete engineering specifications without leaving the page.
+    <div class="wrap hero-content">
+      <div class="hero-copy">
+        <span class="eyebrow hero-eyebrow hero-anim hero-anim-down" style="--d: 0ms;">
+          VISA MACHINE TOOLS · COIMBATORE
+        </span>
+        <h1 class="display-xl hero-title">
+          <span class="hero-line hero-anim hero-anim-left" style="--d: 0ms;">Traditional Fire.</span><br />
+          <span class="hero-line hero-title-accent hero-anim hero-anim-right" style="--d: 60ms;">Modern Engineering.</span>
+        </h1>
+        <p class="hero-lead hero-anim hero-anim-up" style="--d: 120ms;">
+          Smokeless, fuel-saving wood stoves and commercial cast iron tawas built for homes, hotels, and catering kitchens — cutting LPG costs without losing authentic taste.
         </p>
+        <div class="hero-actions hero-anim hero-anim-up" style="--d: 160ms;">
+          <a class="btn hero-btn-primary" href="#stoves">
+            <span>Explore Products</span>
+            <svg class="btn-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a class="btn-ghost hero-btn-secondary" href="#quote">Request a Quote</a>
+        </div>
       </div>
     </div>
 
-    <CatalogueBrowser />
-    <SeriesCompare />
+    <div class="hero-metrics hero-anim hero-anim-up" style="--d: 190ms;" aria-label="Key fuel savings and manufacturing credentials">
+      <div class="wrap hero-metrics-grid">
+        <div class="hero-metric">
+          <strong class="tabular">80%</strong>
+          <span>Lower fuel cost vs. LPG</span>
+        </div>
+        <div class="hero-metric">
+          <strong class="tabular">50%</strong>
+          <span>Less firewood used</span>
+        </div>
+        <div class="hero-metric">
+          <strong class="tabular">40+ Yrs</strong>
+          <span>Engineering heritage</span>
+        </div>
+        <div class="hero-metric">
+          <strong>In-House</strong>
+          <span>Foundry, fabrication &amp; QC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section showroom-section" id="stoves" aria-labelledby="catalogue-heading">
+    <div class="wrap showroom-head">
+      <span class="eyebrow">PRODUCTS</span>
+      <h2 id="catalogue-heading" class="display-lg">Built for Every Kitchen Scale</h2>
+      <p class="muted">
+        Explore all {products.length} engineered wood stoves, steel kadais, and cast iron tawas with transparent ex-works Coimbatore pricing.
+      </p>
+    </div>
+
+    <FeaturedRail />
   </section>
 
   <section
-    class="heritage-band section"
+    class="story-band section"
     id="our-story"
     aria-labelledby="heritage-heading"
-    style={`--heritage-bg: url('${withBase('/assets/hearth-wide.webp')}')`}
+    style={`--story-bg: url('${withBase('/assets/our-story-bg.webp')}')`}
   >
-    <div class="wrap heritage-grid">
-      <div>
-        <span class="eyebrow heritage-eyebrow">OUR STORY &amp; MANUFACTURING</span>
-        <h2 id="heritage-heading" class="display-lg">From the foundry floor to the commercial kitchen.</h2>
-        <p class="heritage-lead">
-          {contact.brand} is the cooking-equipment division of <strong>{contact.parentCompany}</strong>, backed by over 40 years of industrial engineering and 35 years in Indian foundry aluminium mould box manufacturing.
-        </p>
-        <p class="heritage-copy">
-          Operating alongside sister company <strong>{contact.sisterCompany}</strong> (specialized in stainless steel pipe fittings and valve manufacturing), every Eagle stove, steel kadai, and cast iron tawa is designed and built with in-house foundry, fabrication, and quality checks in Coimbatore.
-        </p>
-        <div class="heritage-actions">
-          <a class="btn" href="#stoves">View all {products.length} models</a>
-          <a class="btn-ghost" href="#quote">Request a quote</a>
+    <div class="story-scrim" aria-hidden="true"></div>
+    <div class="wrap story-inner">
+      <div class="story-grid">
+        <div class="story-copy-col">
+          <span class="eyebrow heritage-eyebrow" data-reveal="up">OUR STORY</span>
+          <h2 id="heritage-heading" class="display-lg story-title">
+            <span class="story-line" data-reveal="left" style="--rd: 60ms;">Built in Coimbatore.</span>
+            <span class="story-line story-line-accent" data-reveal="right" style="--rd: 160ms;">Backed by 40+ Years.</span>
+          </h2>
+          <p class="heritage-lead" data-reveal="up" style="--rd: 220ms;">
+            <strong>{contact.brand}</strong> is a modern cooking-equipment division of <strong>{contact.parentCompany}</strong>, combining traditional wood-fired cooking with over 40 years of industrial engineering and 35+ years in Indian foundry aluminium mould box manufacturing.
+          </p>
+          <p class="heritage-copy" data-reveal="up" style="--rd: 280ms;">
+            Operating alongside sister division <strong>{contact.sisterCompany}</strong> (specialised in stainless steel pipe fittings and valves), every Eagle stove, steel kadai, and cast iron tawa is designed and manufactured in-house under strict quality control.
+          </p>
+
+          <div class="story-benefits" data-reveal="up" style="--rd: 340ms;" aria-label="Key product benefits">
+            <div class="story-benefit">
+              <strong>Up to 80%</strong>
+              <span>LPG cost savings</span>
+            </div>
+            <div class="story-benefit">
+              <strong>Up to 50%</strong>
+              <span>Less firewood used</span>
+            </div>
+            <div class="story-benefit">
+              <strong>Eco-Friendly</strong>
+              <span>Cleaner smokeless fire</span>
+            </div>
+            <div class="story-benefit">
+              <strong>Authentic Taste</strong>
+              <span>Traditional cooking heat</span>
+            </div>
+          </div>
+
+          <div class="heritage-actions" data-reveal="up" style="--rd: 380ms;">
+            <a class="btn" href="#stoves">Explore {products.length} Models</a>
+            <a class="btn-ghost" href="#contact">Talk to Our Team</a>
+          </div>
         </div>
+
+        <aside class="story-strengths" aria-label="Company strengths" data-reveal="right" style="--rd: 180ms;">
+          <div class="story-strengths-head">
+            <span class="mono">COMPANY STRENGTHS</span>
+            <span class="story-dot" aria-hidden="true"></span>
+          </div>
+          <ol class="strength-list">
+            <li data-reveal="right" style="--rd: 220ms;">
+              <span class="strength-num mono">01</span>
+              <div>
+                <strong>40+ Years Engineering</strong>
+                <p>Proven industrial foundation via Visa Machine Tools.</p>
+              </div>
+            </li>
+            <li data-reveal="right" style="--rd: 290ms;">
+              <span class="strength-num mono">02</span>
+              <div>
+                <strong>Own Foundry &amp; Fabrication</strong>
+                <p>Dedicated aluminium mould box, casting, and steel units.</p>
+              </div>
+            </li>
+            <li data-reveal="right" style="--rd: 360ms;">
+              <span class="strength-num mono">03</span>
+              <div>
+                <strong>End-to-End Quality Control</strong>
+                <p>Every burner, chamber, and tawa inspected in-house.</p>
+              </div>
+            </li>
+            <li data-reveal="right" style="--rd: 430ms;">
+              <span class="strength-num mono">04</span>
+              <div>
+                <strong>Design, R&amp;D &amp; Support</strong>
+                <p>Dedicated team for custom sizing and after-sales service.</p>
+              </div>
+            </li>
+          </ol>
+        </aside>
       </div>
 
-      <aside class="heritage-card" aria-label="Company highlights">
-        <h3>Company Strengths</h3>
-        <ul>
-          <li>40+ years of engineering industry experience</li>
-          <li>35+ years in aluminium mould box manufacturing</li>
-          <li>Own in-house foundry and fabrication units</li>
-          <li>Complete in-house production &amp; quality assurance</li>
-          <li>Dedicated product design, development &amp; customer service</li>
-        </ul>
-      </aside>
+      <div class="story-milestones" data-reveal="up" style="--rd: 200ms;" aria-label="Manufacturing milestones">
+        <div class="story-milestone">
+          <strong class="tabular">40+ Yrs</strong>
+          <span>Engineering industry experience</span>
+        </div>
+        <div class="story-milestone">
+          <strong class="tabular">35+ Yrs</strong>
+          <span>Foundry mould box manufacturing</span>
+        </div>
+        <div class="story-milestone">
+          <strong>In-House</strong>
+          <span>Foundry, fabrication &amp; QA</span>
+        </div>
+        <div class="story-milestone">
+          <strong class="tabular">2 Divisions</strong>
+          <span>Kitchen equipment &amp; SS valves</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <BuyingGuide />
-
   <Quote />
-
-  <dialog id="product-modal" class="product-modal" aria-labelledby="modal-product-name">
-    <div class="product-modal-head">
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <span class="badge badge-stone mono" id="modal-product-code"></span>
-        <span class="badge badge-crimson" id="modal-product-series"></span>
-      </div>
-      <button class="product-modal-close" type="button" id="modal-close" aria-label="Close specifications">
-        ×
-      </button>
-    </div>
-
-    <div class="product-modal-body">
-      <img
-        id="modal-product-photo"
-        class="product-modal-photo"
-        src=""
-        alt=""
-        width="960"
-        height="600"
-        hidden
-      />
-      <div>
-        <h2 class="display-lg" id="modal-product-name"></h2>
-        <p class="muted" id="modal-product-group" style="margin-top:4px;"></p>
-      </div>
-
-      <div class="product-modal-price">
-        <div style="font-size:1.5rem; font-weight:700;" id="modal-product-price"></div>
-        <div class="muted" style="font-size:0.88rem;" id="modal-product-total"></div>
-      </div>
-
-      <div>
-        <h3 class="display-md" style="margin-bottom:10px;">Verified Specifications</h3>
-        <dl class="product-modal-specs" id="modal-product-specs"></dl>
-      </div>
-
-      <div id="modal-compatible-wrap" hidden>
-        <h3 class="display-md" style="margin-bottom:10px;">Recommended Steel Kadais</h3>
-        <div class="finder-recs" id="modal-compatible-list"></div>
-      </div>
-
-      <div class="product-modal-actions">
-        <a class="btn" href="#quote" id="modal-enquire-btn">Request a quote</a>
-        <a class="btn-secondary" href="tel:+919842236081">Call +91 98422 36081</a>
-      </div>
-    </div>
-  </dialog>
-
-  <script id="catalog-json" type="application/json" set:html={JSON.stringify(modalCatalog).replace(/</g, '\\u003c')}></script>
 </Base>
 
-<script>
-  import { buildRecChips } from '../utils/dom';
-
-  const catalogData = JSON.parse(document.querySelector('#catalog-json')?.textContent || '{}');
-  const modal = document.querySelector<HTMLDialogElement>('#product-modal');
-  const modalClose = document.querySelector<HTMLButtonElement>('#modal-close');
-  const modalEnquire = document.querySelector<HTMLAnchorElement>('#modal-enquire-btn');
-  let activeProductName = '';
-  let lastTrigger: HTMLElement | null = null;
-
-  function openProductModal(slug: string, trigger?: HTMLElement | null) {
-    const item = catalogData[slug];
-    if (!item || !modal) return false;
-    lastTrigger = trigger || null;
-    activeProductName = item.name;
-
-    const codeEl = document.querySelector('#modal-product-code');
-    const seriesEl = document.querySelector('#modal-product-series');
-    const photoEl = document.querySelector<HTMLImageElement>('#modal-product-photo');
-    const nameEl = document.querySelector('#modal-product-name');
-    const groupEl = document.querySelector('#modal-product-group');
-    const priceEl = document.querySelector('#modal-product-price');
-    const totalEl = document.querySelector('#modal-product-total');
-    const specsEl = document.querySelector('#modal-product-specs');
-    const compWrap = document.querySelector<HTMLElement>('#modal-compatible-wrap');
-    const compList = document.querySelector<HTMLElement>('#modal-compatible-list');
-
-    if (codeEl) codeEl.textContent = item.code;
-    if (seriesEl) seriesEl.textContent = item.series;
-    if (photoEl) {
-      if (item.image) {
-        photoEl.src = item.image;
-        photoEl.alt = item.name;
-        photoEl.hidden = false;
-      } else {
-        photoEl.removeAttribute('src');
-        photoEl.alt = '';
-        photoEl.hidden = true;
-      }
-    }
-    if (nameEl) nameEl.textContent = item.name;
-    if (groupEl) groupEl.textContent = item.group;
-    if (priceEl) priceEl.textContent = `${item.priceFormatted} + ${item.gst}% GST`;
-    if (totalEl) totalEl.textContent = `Estimated 1 unit incl. GST: ${item.singleTotalFormatted} (ex-works Coimbatore)`;
-
-    if (specsEl) {
-      const rows = Object.entries(item.specs as Record<string, string>);
-      if (!item.specs['Weight']) rows.push(['Weight', 'Confirmed on quote']);
-      if (item.group === 'Stoves' && !item.specs['Ceramic lining']) {
-        rows.push(['Ceramic lining', 'Not listed in spec sheet']);
-      }
-      const specFragment = document.createDocumentFragment();
-      rows.forEach(([k, v]) => {
-        const row = document.createElement('div');
-        row.className = 'product-modal-spec-row';
-        const dt = document.createElement('dt');
-        dt.textContent = k;
-        const dd = document.createElement('dd');
-        dd.textContent = v;
-        row.append(dt, dd);
-        specFragment.append(row);
-      });
-      specsEl.replaceChildren(specFragment);
-    }
-
-    if (compWrap && compList) {
-      if (item.compatible && item.compatible.length > 0) {
-        compWrap.hidden = false;
-        const chips = item.compatible.map(
-          (c: { name: string; slug: string; priceFormatted: string; summary: string }) => ({
-            name: c.name,
-            slug: c.slug,
-            price: c.priceFormatted,
-            meta: c.summary,
-          })
-        );
-        compList.replaceChildren(buildRecChips(chips));
-      } else {
-        compWrap.hidden = true;
-        compList.replaceChildren();
-      }
-    }
-
-    if (modalEnquire) {
-      modalEnquire.textContent = `Request a quote for ${item.name}`;
-    }
-
-    if (!modal.open) modal.showModal();
-    modalClose?.focus();
-    return true;
-  }
-
-  document.addEventListener('click', (e) => {
-    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-open-product]');
-    if (!link) return;
-    const slug = link.dataset.openProduct;
-    if (slug && openProductModal(slug, link)) {
-      e.preventDefault();
-    }
-  });
-
-  modalClose?.addEventListener('click', () => modal?.close());
-
-  modal?.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      const rect = modal.getBoundingClientRect();
-      const inside =
-        e.clientX >= rect.left &&
-        e.clientX <= rect.right &&
-        e.clientY >= rect.top &&
-        e.clientY <= rect.bottom;
-      if (!inside) modal.close();
-    }
-  });
-
-  modal?.addEventListener('close', () => {
-    lastTrigger?.focus();
-  });
-
-  modalEnquire?.addEventListener('click', () => {
-    modal?.close();
-    const productSelect = document.querySelector<HTMLSelectElement>('#product');
-    if (productSelect && activeProductName) {
-      productSelect.value = activeProductName;
-      productSelect.dispatchEvent(new Event('input', { bubbles: true }));
-      setTimeout(() => productSelect.focus(), 140);
-    }
-  });
-</script>
-
 <style>
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    gap: clamp(24px, 4vw, 52px);
-    align-items: center;
-  }
-  .hero-badges {
+  .hero-stage {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 14px;
-    margin-bottom: 14px;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    min-height: clamp(600px, 94svh, 860px);
+    padding-top: clamp(88px, 11vh, 124px);
+    background: #0d0b0a;
+    color: var(--ink-on-dark);
+    overflow: hidden;
+    isolation: isolate;
   }
-  .hero-copy h1 {
-    margin-bottom: 16px;
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+  }
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 72% 76% at 32% 50%, rgba(14, 10, 7, 0.56) 0%, rgba(14, 10, 7, 0.16) 72%, transparent 100%),
+      linear-gradient(180deg, rgba(14, 10, 7, 0.44) 0%, rgba(14, 10, 7, 0.0) 24%, rgba(14, 10, 7, 0.0) 64%, rgba(14, 10, 7, 0.62) 100%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    width: var(--container);
+    padding-block: clamp(28px, 5vh, 60px);
+  }
+  .hero-copy {
+    max-width: 920px;
+    min-width: 0;
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  .hero-eyebrow {
+    color: var(--accent-ember-light);
+    margin-bottom: 18px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  }
+  .hero-title {
+    color: #ffffff;
+    font-size: clamp(2.05rem, 4.7vw, 4.5rem);
+    line-height: 0.99;
+    letter-spacing: -0.015em;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.68), 0 1px 4px rgba(0, 0, 0, 0.55);
+    overflow-wrap: break-word;
+  }
+  .hero-title-accent {
+    color: #f4ebe0;
   }
   .hero-lead {
-    font-size: clamp(1.02rem, 1.4vw, 1.15rem);
-    max-width: 54ch;
-  }
-  .hero-points {
-    margin-top: 16px;
-    display: grid;
-    gap: 6px;
-    font-size: 0.94rem;
-    color: var(--ink-primary);
+    color: rgba(255, 252, 246, 0.92);
+    font-size: clamp(1.02rem, 1.45vw, 1.18rem);
+    line-height: 1.62;
+    max-width: 48ch;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
   }
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 24px;
+    gap: 14px;
+    margin-top: 30px;
   }
-  .hero-media {
-    background: var(--surface-iron);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    border: 1px solid #35312c;
-    box-shadow: 0 14px 36px rgba(24, 23, 21, 0.14);
+  .hero-btn-primary {
+    min-height: 50px;
+    padding: 12px 26px;
+    box-shadow: 0 10px 26px rgba(200, 30, 30, 0.34);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .hero-media img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
+  .hero-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(200, 30, 30, 0.42);
   }
-  .hero-media figcaption {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    color: var(--ink-on-dark-muted);
-    font-size: 0.82rem;
+  .hero-btn-primary .btn-arrow {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .hero-media figcaption .mono {
-    color: var(--accent-ember-light);
-    font-size: 0.76rem;
+  .hero-btn-primary:hover .btn-arrow {
+    transform: translateX(4px);
   }
-
-  .proof-band {
-    background: var(--surface-iron);
-    color: var(--ink-on-dark);
-    border-block: 1px solid #35312c;
+  .hero-btn-secondary {
+    min-height: 50px;
+    padding: 12px 26px;
+    border-color: rgba(250, 248, 244, 0.5);
+    backdrop-filter: blur(6px);
+    background: rgba(18, 16, 14, 0.24);
   }
-  .proof-grid {
+  .hero-btn-secondary:hover {
+    background: rgba(250, 248, 244, 0.14);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
+  .hero-metrics {
+    position: relative;
+    background: rgba(16, 11, 8, 0.66);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(250, 248, 244, 0.2);
+  }
+  .hero-metrics-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-    padding-block: 26px;
+    gap: 16px;
+    padding-block: 22px;
   }
-  .proof-item {
+  .hero-metric {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding-left: 18px;
-    border-left: 1px solid #403a33;
+    gap: 2px;
+    padding-left: 20px;
+    border-left: 1px solid rgba(250, 248, 244, 0.16);
   }
-  .proof-item:first-child {
+  .hero-metric:first-child {
     padding-left: 0;
     border-left: 0;
   }
-  .proof-item strong {
+  .hero-metric strong {
     font-family: var(--font-display);
-    font-size: 1.65rem;
+    font-size: clamp(1.55rem, 2.4vw, 2rem);
     font-weight: 700;
-    color: var(--accent-ember-light);
-    line-height: 1.1;
+    line-height: 1.05;
+    color: #ffffff;
+    letter-spacing: 0.01em;
   }
-  .proof-item span {
-    font-size: 0.88rem;
-    color: var(--ink-on-dark-muted);
-    line-height: 1.45;
+  .hero-metric span {
+    font-size: 0.85rem;
+    color: rgba(250, 248, 244, 0.72);
+    line-height: 1.4;
   }
 
   .section-head {
@@ -456,90 +371,320 @@ const modalCatalog = Object.fromEntries(
     max-width: 62ch;
   }
 
-  .heritage-band {
-    background:
-      linear-gradient(90deg, rgba(31, 29, 26, 0.96) 0%, rgba(31, 29, 26, 0.9) 55%, rgba(31, 29, 26, 0.78) 100%),
-      var(--heritage-bg) center / cover no-repeat;
+  .story-band {
+    position: relative;
+    background: #141210 var(--story-bg) center / cover no-repeat;
     color: var(--ink-on-dark);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .story-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(96deg, rgba(16, 14, 12, 0.72) 0%, rgba(16, 14, 12, 0.5) 54%, rgba(16, 14, 12, 0.34) 100%),
+      linear-gradient(180deg, rgba(16, 14, 12, 0.28) 0%, rgba(16, 14, 12, 0.08) 50%, rgba(16, 14, 12, 0.44) 100%);
+    pointer-events: none;
+  }
+  .story-inner {
+    position: relative;
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
   }
   .heritage-eyebrow {
     color: var(--accent-ember-light);
-  }
-  .heritage-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(24px, 5vw, 60px);
-    align-items: center;
-  }
-  .heritage-band h2 {
-    margin-top: 8px;
-    margin-bottom: 14px;
-    color: #ffffff;
-  }
-  .heritage-lead {
-    font-size: 1.12rem;
-    color: #ffffff;
     margin-bottom: 12px;
   }
+  .story-title {
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+    line-height: 1.02;
+  }
+  .story-line {
+    display: block;
+  }
+  .story-line-accent {
+    color: #f4ebe0;
+  }
+  .heritage-lead {
+    font-size: clamp(1.02rem, 1.3vw, 1.14rem);
+    line-height: 1.62;
+    color: rgba(255, 255, 255, 0.94);
+    margin-bottom: 12px;
+    max-width: 58ch;
+  }
   .heritage-copy {
-    color: var(--ink-on-dark-muted);
+    color: rgba(216, 207, 194, 0.9);
+    line-height: 1.62;
+    max-width: 58ch;
+  }
+  .story-benefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(250, 248, 244, 0.16);
+  }
+  .story-benefit {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .story-benefit strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-ember-light);
+    letter-spacing: 0.01em;
+  }
+  .story-benefit span {
+    font-size: 0.84rem;
+    color: rgba(250, 248, 244, 0.78);
   }
   .heritage-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 22px;
+    margin-top: 26px;
   }
-  .heritage-card {
-    background: rgba(31, 29, 26, 0.85);
-    border: 1px solid #4c463e;
-    border-top: 3px solid var(--accent-ember-light);
+  .story-strengths {
+    background: rgba(20, 18, 16, 0.74);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(250, 248, 244, 0.16);
+    border-top: 3px solid var(--brand-crimson);
     border-radius: var(--radius-md);
-    padding: 24px;
+    padding: clamp(20px, 2.8vw, 30px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.34);
   }
-  .heritage-card h3 {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    margin-bottom: 12px;
+  .story-strengths-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(250, 248, 244, 0.14);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
     color: var(--accent-ember-light);
   }
-  .heritage-card ul {
+  .story-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand-crimson);
+  }
+  .strength-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
     display: grid;
-    gap: 10px;
-    color: var(--ink-on-dark);
-    font-size: 0.95rem;
+  }
+  .strength-list li {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+    padding-block: 14px;
+    border-bottom: 1px solid rgba(250, 248, 244, 0.1);
+  }
+  .strength-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 4px;
+  }
+  .strength-num {
+    font-size: 0.78rem;
+    color: var(--accent-ember-light);
+    padding-top: 3px;
+  }
+  .strength-list strong {
+    display: block;
+    font-size: 0.98rem;
+    color: #ffffff;
+    margin-bottom: 2px;
+  }
+  .strength-list p {
+    font-size: 0.85rem;
+    color: rgba(216, 207, 194, 0.84);
+    line-height: 1.45;
+  }
+  .story-milestones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: clamp(32px, 5vw, 52px);
+    padding-top: 24px;
+    border-top: 1px solid rgba(250, 248, 244, 0.18);
+  }
+  .story-milestone {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 18px;
+    border-left: 1px solid rgba(250, 248, 244, 0.14);
+  }
+  .story-milestone:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .story-milestone strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.05;
+  }
+  .story-milestone span {
+    font-size: 0.82rem;
+    color: rgba(216, 207, 194, 0.78);
   }
 
   @media (max-width: 960px) {
-    .hero {
-      grid-template-columns: 1fr;
+    .hero-scrim {
+      background:
+        linear-gradient(180deg, rgba(16, 11, 8, 0.5) 0%, rgba(16, 11, 8, 0.36) 55%, rgba(16, 11, 8, 0.66) 100%);
     }
-    .proof-grid {
+    .hero-metrics-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 20px;
     }
-    .proof-item:nth-child(3) {
+    .hero-metric:nth-child(3) {
       padding-left: 0;
       border-left: 0;
     }
-    .heritage-grid {
+    .story-grid {
       grid-template-columns: 1fr;
+    }
+    .story-milestones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 20px;
+    }
+    .story-milestone:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
     }
   }
 
   @media (max-width: 600px) {
-    .proof-grid {
-      grid-template-columns: 1fr;
-      gap: 14px;
+    .hero-stage {
+      min-height: clamp(520px, 86svh, 690px);
+      max-height: 760px;
+      padding-top: 72px;
     }
-    .proof-item {
-      padding-left: 0;
-      border-left: 0;
-      padding-top: 12px;
-      border-top: 1px solid #403a33;
+    .hero-content {
+      padding-block: 22px 24px;
     }
-    .proof-item:first-child {
-      padding-top: 0;
-      border-top: 0;
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-size: clamp(2.05rem, 9.2vw, 2.75rem);
+      line-height: 1.0;
+      margin-bottom: 14px;
+    }
+    .hero-lead {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      max-width: 38ch;
+    }
+    .hero-actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .hero-actions a {
+      width: auto;
+      min-height: 42px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      border-radius: 6px;
+    }
+    .hero-btn-primary .btn-arrow {
+      width: 15px;
+      height: 15px;
+    }
+    .hero-metrics-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+      padding-block: 14px;
+    }
+    .hero-metric {
+      padding-left: 12px;
+    }
+    .hero-metric strong {
+      font-size: 1.32rem;
+    }
+    .hero-metric span {
+      font-size: 0.74rem;
+    }
+    .story-band {
+      padding-block: 48px;
+    }
+    .story-title {
+      font-size: clamp(1.9rem, 8.2vw, 2.45rem);
+      margin-bottom: 14px;
+    }
+    .heritage-lead {
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+    .heritage-copy {
+      font-size: 0.9rem;
+    }
+    .story-benefits {
+      gap: 10px 14px;
+      margin-top: 18px;
+      padding-top: 14px;
+    }
+    .story-benefit strong {
+      font-size: 1.1rem;
+    }
+    .story-benefit span {
+      font-size: 0.78rem;
+    }
+    .heritage-actions {
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .heritage-actions a {
+      min-height: 42px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+    }
+    .story-strengths {
+      padding: 18px 16px;
+    }
+    .strength-list li {
+      padding-block: 12px;
+      gap: 10px;
+    }
+    .strength-list strong {
+      font-size: 0.92rem;
+    }
+    .strength-list p {
+      font-size: 0.8rem;
+    }
+    .story-milestones {
+      margin-top: 28px;
+      padding-top: 18px;
+      gap: 12px 14px;
+    }
+    .story-milestone {
+      padding-left: 12px;
+    }
+    .story-milestone strong {
+      font-size: 1.32rem;
+    }
+    .story-milestone span {
+      font-size: 0.74rem;
     }
   }
 </style>
