@@ -29,6 +29,7 @@ const modalCatalog = Object.fromEntries(
       priceFormatted: formatPrice(p.price),
       gst: p.gst,
       singleTotalFormatted: formatTotal(totalWithGst(p.price, p.gst, 1)),
+      image: p.image ? withBase(p.image) : null,
       specs: p.specs,
       compatible: getCompatibleCookware(p).map((c) => ({
         name: c.name,
@@ -174,6 +175,15 @@ const modalCatalog = Object.fromEntries(
     </div>
 
     <div class="product-modal-body">
+      <img
+        id="modal-product-photo"
+        class="product-modal-photo"
+        src=""
+        alt=""
+        width="960"
+        height="600"
+        hidden
+      />
       <div>
         <h2 class="display-lg" id="modal-product-name"></h2>
         <p class="muted" id="modal-product-group" style="margin-top:4px;"></p>
@@ -222,6 +232,7 @@ const modalCatalog = Object.fromEntries(
 
     const codeEl = document.querySelector('#modal-product-code');
     const seriesEl = document.querySelector('#modal-product-series');
+    const photoEl = document.querySelector<HTMLImageElement>('#modal-product-photo');
     const nameEl = document.querySelector('#modal-product-name');
     const groupEl = document.querySelector('#modal-product-group');
     const priceEl = document.querySelector('#modal-product-price');
@@ -232,6 +243,17 @@ const modalCatalog = Object.fromEntries(
 
     if (codeEl) codeEl.textContent = item.code;
     if (seriesEl) seriesEl.textContent = item.series;
+    if (photoEl) {
+      if (item.image) {
+        photoEl.src = item.image;
+        photoEl.alt = item.name;
+        photoEl.hidden = false;
+      } else {
+        photoEl.removeAttribute('src');
+        photoEl.alt = '';
+        photoEl.hidden = true;
+      }
+    }
     if (nameEl) nameEl.textContent = item.name;
     if (groupEl) groupEl.textContent = item.group;
     if (priceEl) priceEl.textContent = `${item.priceFormatted} + ${item.gst}% GST`;

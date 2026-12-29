@@ -13,7 +13,7 @@
       "Weight": "30 kg"
     },
     "summary": "6 in burner",
-    "image": null
+    "image": "/assets/products/nano.webp"
   },
   {
     "name": "Economy 07",
@@ -29,7 +29,7 @@
       "Weight": "55 kg"
     },
     "summary": "7 in burner",
-    "image": null
+    "image": "/assets/products/economy-07.webp"
   },
   {
     "name": "Economy 09",
@@ -45,7 +45,7 @@
       "Weight": "70 kg"
     },
     "summary": "9 in burner",
-    "image": null
+    "image": "/assets/products/economy-09.webp"
   },
   {
     "name": "Economy 012",
@@ -62,7 +62,7 @@
       "Ceramic lining": "50 mm"
     },
     "summary": "12 in burner",
-    "image": null
+    "image": "/assets/products/economy-012.webp"
   },
   {
     "name": "Premium 07 Regular",
@@ -79,7 +79,7 @@
       "Ceramic lining": "25 mm"
     },
     "summary": "7 in burner",
-    "image": null
+    "image": "/assets/products/premium-07-regular.webp"
   },
   {
     "name": "Premium 09 Regular",
@@ -96,7 +96,7 @@
       "Ceramic lining": "50 mm"
     },
     "summary": "9 in burner",
-    "image": null
+    "image": "/assets/products/premium-09-regular.webp"
   },
   {
     "name": "Premium 07 Top Feeder",
@@ -113,7 +113,7 @@
       "Ceramic lining": "25 mm"
     },
     "summary": "7 in burner",
-    "image": null
+    "image": "/assets/products/premium-07-top-feeder.webp"
   },
   {
     "name": "Premium 09 Top Feeder",
@@ -130,7 +130,7 @@
       "Ceramic lining": "50 mm"
     },
     "summary": "9 in burner",
-    "image": null
+    "image": "/assets/products/premium-09-top-feeder.webp"
   },
   {
     "name": "Premium 012 Top Feeder",
@@ -164,7 +164,7 @@
       "Ceramic lining": "25 mm"
     },
     "summary": "6 in burner",
-    "image": null
+    "image": "/assets/products/kadai-stove-ks-15.webp"
   },
   {
     "name": "Kadai Stove KS-20",
@@ -181,7 +181,7 @@
       "Ceramic lining": "25 mm"
     },
     "summary": "7 in burner",
-    "image": null
+    "image": "/assets/products/kadai-stove-ks-20.webp"
   },
   {
     "name": "Kadai Stove KS-25",
@@ -198,7 +198,7 @@
       "Ceramic lining": "50 mm"
     },
     "summary": "9 in burner",
-    "image": null
+    "image": "/assets/products/kadai-stove-ks-25.webp"
   },
   {
     "name": "Steel Kadai · 17 in",
@@ -269,7 +269,7 @@
       "Weight": "180 kg"
     },
     "summary": "4 ft × 2.5 ft",
-    "image": null
+    "image": "/assets/products/cast-iron-tawa-4-ft.webp"
   },
   {
     "name": "Cast Iron Tawa · 3 ft",
